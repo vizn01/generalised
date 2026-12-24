@@ -8,7 +8,7 @@
 
 ## 1. Executive Summary
 
-Across four controlled simulation studies—progressing from a dependency-free stereo smoke test (`P00`), to parallel specialist binding (`P01a/b`), to dense stereo cost-volume fusion (`P02a`), and finally to a **frozen 21.63M-parameter DINOv2 ViT-S/14 with registers running at `8.93 ms/img` on Apple M2 MPS in MuJoCo 3D physics (`P02-Real`)**—we found four reproducible design rules:
+Across four controlled simulation studies—progressing from a dependency-free stereo smoke test (`P00`), to parallel specialist binding (`P01a/b`), to dense stereo cost-volume fusion (`P02a`), and finally to a **frozen 21.63M-parameter DINOv2 ViT-S/14 with registers running at `8.93 ms/img` on Apple M2 MPS in MuJoCo 3D physics (`P02-Real`)**—I found four reproducible design rules:
 
 1. **Serial compression compounds error along two independent axes (`P01a/b`).** Early spatial downsampling degrades occluded far-object 3D error from `1.55 cm` (`stride 1`) → `4.73 cm` (`stride 2`) → `9.75 cm` (`stride 4`). Early semantic quantization permanently erases intra-object cues (`45.0%` ID, `0.0%` ≤5 cm on identical base colors vs. `100.0%` ID for parallel raw-RGB specialists).
 2. **Dense stereo geometry resolves what single-view semantics cannot (`P02a`).** Edge-aware SGM cost filtering + Left-Right Consistency (LRC) cuts pixel `bad>2px` error from `70.1% → 0.1%` (`separated_clean`) and reduces same-color occluded far-object 3D error **6×** (`46.17 cm → 7.64 cm`).
@@ -96,9 +96,9 @@ Visual comparison: [ch02-backbone-diagnostic.png](../results/ch02-backbone-diagn
 
 ---
 
-## 6. Scaling Benchmark (`P02-vs-Pi`, Colab T4 GPU): `SigLIP So400m` (`π0`/`π0.5` Encoder) vs. `DINOv2-L` + Ours
+## 6. Scaling Benchmark (`P02-vs-Pi`, Colab T4 GPU): `SigLIP So400m` (`π0`/`π0.5` Encoder) vs. `DINOv2-L` + Parallel Gate
 
-To verify whether our parallel multi-layer + top-down gate + JBU architecture generalizes beyond `DINOv2-S/14`—and to benchmark directly against the open vision encoder family used in Physical Intelligence's `π0`/`π0.5` (`SigLIP So400m`; note `π1` weights are closed-source)—we ran [notebooks/p02_ours_vs_siglip_pi.ipynb](../notebooks/p02_ours_vs_siglip_pi.ipynb) on a **Google Colab T4 GPU** across identical MuJoCo 3D splits (`train=60`, `val_id=30`, `test_ood=30`, `5` probe seeds).
+To verify whether this parallel multi-layer + top-down gate + JBU architecture generalizes beyond `DINOv2-S/14`—and to benchmark directly against the open vision encoder family used in Physical Intelligence's `π0`/`π0.5` (`SigLIP So400m`; note `π1` weights are closed-source)—I ran [notebooks/p02_ours_vs_siglip_pi.ipynb](../notebooks/p02_ours_vs_siglip_pi.ipynb) on a **Google Colab T4 GPU** across identical MuJoCo 3D splits (`train=60`, `val_id=30`, `test_ood=30`, `5` probe seeds).
 
 Raw JSON: [p02-ours-vs-siglip-results.json](../results/p02-ours-vs-siglip-results.json) · Charts: [p02-ours-vs-siglip-charts.png](../results/p02-ours-vs-siglip-charts.png) · Masks: [p02-ours-vs-siglip-masks.png](../results/p02-ours-vs-siglip-masks.png)
 
@@ -116,14 +116,14 @@ Raw JSON: [p02-ours-vs-siglip-results.json](../results/p02-ours-vs-siglip-result
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | `val_id` | `classical_rgb` | 70.2 ± 1.3 | **96.4 ± 0.2** | 7.50 | 8.37 ± 0.31 | 63.0% |
 | `val_id` | `siglip_so400m_last` (`π0`/`π0.5` readout) | 65.1 ± 0.2 | 96.3 ± 0.2 | 2.55 | 9.47 ± 0.10 | 54.0% |
-| `val_id` | **`siglip_so400m_parallel_gated` (Ours)** | **78.2 ± 0.3** | 95.5 ± 0.2 | **1.84** | **7.49 ± 0.06** | **66.8%** |
+| `val_id` | **`siglip_so400m_parallel_gated`** | **78.2 ± 0.3** | 95.5 ± 0.2 | **1.84** | **7.49 ± 0.06** | **66.8%** |
 | `val_id` | `dinov2_large_last` | 71.1 ± 0.4 | 93.1 ± 0.3 | 2.68 | 7.73 ± 0.11 | 63.3% |
-| `val_id` | **`dinov2_large_parallel_gated` (Ours)** | 76.8 ± 0.6 | 91.7 ± 0.6 | 1.90 | **7.48 ± 0.17** | 62.5% |
+| `val_id` | **`dinov2_large_parallel_gated`** | 76.8 ± 0.6 | 91.7 ± 0.6 | 1.90 | **7.48 ± 0.17** | 62.5% |
 | `test_ood` | `classical_rgb` | 76.0 ± 0.9 | 89.0 ± 0.5 | 6.75 | 7.73 ± 0.41 | 65.3% |
 | `test_ood` | `siglip_so400m_last` (`π0`/`π0.5` readout) | 66.7 ± 0.8 | 91.1 ± 0.2 | 3.40 | 8.36 ± 0.16 | 63.7% |
-| `test_ood` | **`siglip_so400m_parallel_gated` (Ours)** | **76.4 ± 0.4** | **92.6 ± 0.2** | **2.85** | **6.95 ± 0.15** | 71.0% |
+| `test_ood` | **`siglip_so400m_parallel_gated`** | **76.4 ± 0.4** | **92.6 ± 0.2** | **2.85** | **6.95 ± 0.15** | 71.0% |
 | `test_ood` | `dinov2_large_last` | 59.2 ± 1.0 | 89.8 ± 0.2 | 3.30 | 7.38 ± 0.76 | 67.7% |
-| `test_ood` | **`dinov2_large_parallel_gated` (Ours)** | 68.0 ± 0.8 | 89.6 ± 0.2 | 3.28 | 7.23 ± 0.37 | **71.8%** |
+| `test_ood` | **`dinov2_large_parallel_gated`** | 68.0 ± 0.8 | 89.6 ± 0.2 | 3.28 | 7.23 ± 0.37 | **71.8%** |
 
 ### 6.3 Exact `224×224` Pixel-Sharp Upsampling (FeatUp-style JBU vs. Nearest)
 
@@ -134,7 +134,7 @@ Raw JSON: [p02-ours-vs-siglip-results.json](../results/p02-ours-vs-siglip-result
 | `test_ood` | `siglip_so400m` | 53.8% → **86.1%** (`+32.3 pp`) | 46.1% → **92.3%** (`+46.2 pp`) | 68.3% → **99.2%** |
 | `test_ood` | `dinov2_large` | 50.2% → **85.6%** (`+35.4 pp`) | 44.4% → **90.9%** (`+46.5 pp`) | 55.8% → **100.0%** |
 
-**Key takeaway:** Our parallel multi-layer + top-down late-layer gate architecture is **backbone-agnostic**—with zero extra forward passes, it improved **both** `SigLIP So400m` (`+13.1 pp` ID / `+9.7 pp` OOD mIoU, `-28%` / `-16%` mono depth error, `+12.8 pp` / `+7.3 pp` stereo `≤10 cm`) and `DINOv2-L` (`+5.7 pp` ID / `+8.8 pp` OOD mIoU, `+4.1 pp` OOD stereo `≤10 cm`), and **JBU pushed OOD object detection F1@0.50 to `99.2%` (`SigLIP`) and `100.0%` (`DINOv2-L`)**.
+**Key takeaway:** This parallel multi-layer + top-down late-layer gate architecture is **backbone-agnostic**—with zero extra forward passes, it improved **both** `SigLIP So400m` (`+13.1 pp` ID / `+9.7 pp` OOD mIoU, `-28%` / `-16%` mono depth error, `+12.8 pp` / `+7.3 pp` stereo `≤10 cm`) and `DINOv2-L` (`+5.7 pp` ID / `+8.8 pp` OOD mIoU, `+4.1 pp` OOD stereo `≤10 cm`), and **JBU pushed OOD object detection F1@0.50 to `99.2%` (`SigLIP`) and `100.0%` (`DINOv2-L`)**.
 
 ### 6.4 Fairness & Scope Note
 

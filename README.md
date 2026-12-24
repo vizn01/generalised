@@ -1,14 +1,14 @@
 # Generalised
 
-**Generalised** is a research project building modular, neuroscience-inspired architectures for **general-purpose robots** — from perception and spatial understanding to memory, world modeling, attention, reasoning, and action. Each module is developed and benchmarked in controlled simulation before being released here.
+**Generalised** is an independent solo research project where I'm building and testing modular, neuroscience-inspired architectures for **general-purpose robots** — from perception and spatial understanding to memory, world modeling, attention, reasoning, and action. Each module is developed and benchmarked in controlled simulation before being released here.
 
-> **Current release (v1 — Perception):** This first public release includes our reproducible perception benchmarks (`P00`–`P02-vs-Pi`). Additional modules (memory, world modeling, attention, reasoning, and control) will be published to this repository as they reach verified, reproducible milestones.
+> **Current release (v1 — Perception):** This first public release covers the reproducible perception benchmarks (`P00`–`P02-vs-Pi`). Additional modules (memory, world modeling, attention, reasoning, and control) will be published to this repository as they reach verified, reproducible milestones.
 
 ---
 
 ## v1 Module: Perception
 
-Rather than reading only the final compressed layer of a vision model, our perception system extracts **multi-scale visual signals in parallel**, gates early spatial features with **top-down semantic feedback**, sharpens patch grids back to **pixel resolution with Joint Bilateral Upsampling (JBU)**, and grounds objects in **calibrated 3D stereo**.
+Rather than reading only the final compressed layer of a vision model, this perception system extracts **multi-scale visual signals in parallel**, gates early spatial features with **top-down semantic feedback**, sharpens patch grids back to **pixel resolution with Joint Bilateral Upsampling (JBU)**, and grounds objects in **calibrated 3D stereo**.
 
 ```mermaid
 flowchart LR
@@ -43,9 +43,9 @@ Benchmark across identical textured MuJoCo 3D stereo splits (`train=60`, `val_id
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | `test_ood` | `classical_rgb` (15-dim) | 76.0 ± 0.9 | 89.0 ± 0.5 | 6.75 | 7.73 ± 0.41 | 65.3% |
 | `test_ood` | `siglip_so400m_last` (`π0`/`π0.5` encoder readout) | 66.7 ± 0.8 | 91.1 ± 0.2 | 3.40 | 8.36 ± 0.16 | 63.7% |
-| `test_ood` | **`siglip_so400m_parallel_gated` (Ours)** | **76.4 ± 0.4** | **92.6 ± 0.2** | **2.85** | **6.95 ± 0.15** | 71.0% |
+| `test_ood` | **`siglip_so400m_parallel_gated`** | **76.4 ± 0.4** | **92.6 ± 0.2** | **2.85** | **6.95 ± 0.15** | 71.0% |
 | `test_ood` | `dinov2_large_last` | 59.2 ± 1.0 | 89.8 ± 0.2 | 3.30 | 7.38 ± 0.76 | 67.7% |
-| `test_ood` | **`dinov2_large_parallel_gated` (Ours)** | 68.0 ± 0.8 | 89.6 ± 0.2 | 3.28 | 7.23 ± 0.37 | **71.8%** |
+| `test_ood` | **`dinov2_large_parallel_gated`** | 68.0 ± 0.8 | 89.6 ± 0.2 | 3.28 | 7.23 ± 0.37 | **71.8%** |
 
 **In-distribution (`val_id`) — `last` → `parallel_gated`:**
 - **SigLIP So400m:** mIoU `65.1% → 78.2%` (`+13.1 pp`), Mono Depth `2.55 → 1.84 cm`, Stereo 3D `9.47 → 7.49 cm`, Stereo ≤ 10 cm `54.0% → 66.8%`.
