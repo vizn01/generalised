@@ -1,12 +1,14 @@
 # Generalised
 
-**Generalised** is a research project exploring neuroscience-inspired perception architectures for robotics. Rather than reading only the final compressed layer of a vision model, our perception system extracts **multi-scale visual signals in parallel**, gates early spatial features with **top-down semantic feedback**, sharpens patch grids back to **pixel resolution with Joint Bilateral Upsampling (JBU)**, and grounds objects in **calibrated 3D stereo**.
+**Generalised** is a research project building modular, neuroscience-inspired architectures for **general-purpose robots** — from perception and spatial understanding to memory, world modeling, attention, reasoning, and action. Each module is developed and benchmarked in controlled simulation before being released here.
 
-> **Release scope (v1 — Perception only):** Everything in this repository reproduces our controlled simulation benchmarks from calibrated stereo baselines (`P00`) through parallel multi-layer frozen ViT perception (`P02-Real` & `P02-vs-Pi`). Closed-loop planning, manipulation policies, and downstream reasoning modules are not part of v1.
+> **Current release (v1 — Perception):** This first public release includes our reproducible perception benchmarks (`P00`–`P02-vs-Pi`). Additional modules (memory, world modeling, attention, reasoning, and control) will be published to this repository as they reach verified, reproducible milestones.
 
 ---
 
-## Architecture (v1 Perception)
+## v1 Module: Perception
+
+Rather than reading only the final compressed layer of a vision model, our perception system extracts **multi-scale visual signals in parallel**, gates early spatial features with **top-down semantic feedback**, sharpens patch grids back to **pixel resolution with Joint Bilateral Upsampling (JBU)**, and grounds objects in **calibrated 3D stereo**.
 
 ```mermaid
 flowchart LR
