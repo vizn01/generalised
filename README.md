@@ -2,7 +2,7 @@
 
 **Generalised** is an independent solo research project where I'm building and testing modular, neuroscience-inspired architectures for **general-purpose robots** — from perception and spatial understanding to memory, world modeling, attention, reasoning, and action. Each module is developed and benchmarked in controlled simulation before being released here.
 
-> **Current release (v1 — Perception):** This first public release covers the reproducible perception benchmarks (`P00`–`P02-vs-Pi`). Additional modules (memory, world modeling, attention, reasoning, and control) will be published to this repository as they reach verified, reproducible milestones.
+> **Current release (v1.1 — Perception + Predictive Coding 3D Viewpoint Invariance):** Covers the reproducible perception benchmarks (`P00`–`P02-vs-Pi`) and the Stage-1 Predictive Coding 3D mental-rotation benchmark across `DINOv2-S`, `DINOv3-L`, and `SigLIP2 So400m`. Additional modules (world modeling, attention, reasoning, and control) will be published as they reach verified milestones.
 
 ---
 
@@ -80,6 +80,38 @@ Full write-up with ablations and failure analyses: [docs/perception-report.md](d
 
 ---
 
+## v1.1 Experiment: Predictive Coding 3D Mental Rotation (Viewpoint Invariance)
+
+Rather than forcing a single feedforward pass to be viewpoint-invariant, this experiment tests whether storing **compact 3D semantic object memory** (built strictly from **8 canonical stereo RGB views per object**, zero GT depth), performing **internal 3D spatial transformations**, and iteratively minimizing **self-calibrated Huber-capped visible prediction error** ($\tau^* = Q_{0.60}(e_{\text{in}})$) can recover 3-DoF `(x, y, yaw)` pose and infer **completely hidden (`0`-pixel) 3D grasp points** under unseen camera pitch, dimmed warm lighting, and ~45% occlusion.
+
+- **Zero test-time GT center & zero GT depth:** Every model starts from the exact same noisy stereo RGB centroid.
+- **Stronger feedforward baseline (`8×` more data):** `feedforward_strong_256` trains on `256` random `(x, y, yaw)` stereo views (3 seeds) vs. `32` canonical memory views for Predictive Coding 3D.
+
+![0-Pixel Hidden Grasp Points](results/pc3d-stage1-selfcal-hero.png)
+
+![Cross-Backbone Predictive Coding Benchmarks](results/pc3d-stage1-selfcal-benchmarks.png)
+
+### Headline Results (`ood_pitch_light_occ`: unseen 33° pitch + dim warm light + ~45% occlusion)
+
+| Backbone (Auto $\tau^*$) | Method | Class Acc | 3D Center (cm) | Yaw Err | Hidden Pt (cm) | Hidden ≤ 3 cm | Latency/Obj |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **`DINOv2-S/14`** (`τ*=0.27`) | `feedforward_strong_256` (`8×` data) | 71.4% | 5.47 | 46.2° | 6.89 | 8.3% | 0.4 ms |
+| | `coarse_3d_sweep_only` (`k=0`) | 75.0% | 5.47 | 44.3° | 9.83 | 17.9% | 8.1 ms |
+| | **`predictive_coding_3d`** (`32` views) | **92.9%** | **1.41** | **17.8°** | **2.92** | **53.6%** (**6.4×**) | 48.9 ms |
+| **`DINOv3-L/16`** (`τ*=0.18`) | `feedforward_strong_256` (`8×` data) | **54.2%** | 13.71 | 77.2° | 7.27 | 7.5% | 3.1 ms |
+| | `coarse_3d_sweep_only` (`k=0`) | 47.5% | 13.71 | 77.1° | 13.85 | 10.0% | 15.1 ms |
+| | **`predictive_coding_3d`** (`32` views) | 52.5% | **6.91** | **53.0°** | **6.76** | **32.5%** (**4.3×**) | 66.4 ms |
+| **`SigLIP2 So400m`** (`τ*=0.39`) | `feedforward_strong_256` (`8×` data) | 60.8% | 9.68 | 53.0° | 6.53 | 5.8% | 3.3 ms |
+| | `coarse_3d_sweep_only` (`k=0`) | 55.0% | 9.68 | 70.2° | 10.07 | 10.0% | 11.4 ms |
+| | **`predictive_coding_3d`** (`32` views) | **77.5%** | **3.11** | **21.8°** | **3.95** | **35.0%** (**6.0×**) | 72.3 ms |
+
+- **Clean unseen pose (`unseen_rot_pos`, hidden ≤ 3 cm):** `predictive_coding_3d` (32 views) also beat `feedforward_strong_256` (256 views) across all three backbones: **89.3%** vs 67.9% (`DINOv2-S`), **80.0%** vs 66.7% (`DINOv3-L`), and **85.0%** vs 75.0% (`SigLIP2 So400m`).
+- **Self-calibration ablation:** Replacing a fixed $\tau = 0.28$ with self-calibrated $\tau^*$ cut `SigLIP2` OOD hidden-point error in half (`8.74 → 3.95 cm`) and lifted clean unseen `≤ 3 cm` from `52.5% → 85.0%`; GPU-batching cut per-object runtime `14.6×–25.5×` (`~66–72 ms/obj`).
+
+Full report, ablations, and limitations: [docs/predictive-coding-report.md](docs/predictive-coding-report.md).
+
+---
+
 ## Honest Scope & Limitations
 
 - **Perception-only vs. full VLA:** The `SigLIP So400m` comparison evaluates the open vision-encoder readout (`last` layer vs. `parallel_gated`), **not** full fine-tuned `π0`/`π0.5`/`π1` VLA policies (`π1` weights are closed-source). Better perception metrics do not automatically guarantee better downstream robot task success.
@@ -122,6 +154,14 @@ python3 -m experiments.ch02_pixel_sharp --train-scenes 60 --eval-scenes 30
 ### 3. `SigLIP So400m` vs. `DINOv2-L` + JBU (free Google Colab T4 GPU)
 Open [notebooks/p02_ours_vs_siglip_pi.ipynb](notebooks/p02_ours_vs_siglip_pi.ipynb) in Google Colab, select **T4 GPU**, and run all cells. No API keys or private credentials are required.
 
+### 4. Predictive Coding 3D Viewpoint Invariance (local MPS/GPU or Colab T4)
+```sh
+# Local (DINOv2-S/14, zero GT center & zero GT depth)
+python3 -m experiments.predictive_coding_stage1 --test-per-split 28 --ff-train-per-obj 64 \
+  --save-hero results/pc3d-stage1-m2-hero.png
+```
+For `DINOv3-L` + `SigLIP2 So400m` on a free T4 GPU, open [notebooks/predictive_coding_stage1_colab.ipynb](notebooks/predictive_coding_stage1_colab.ipynb) in Google Colab and run all cells.
+
 ---
 
 ## Repository Layout
@@ -132,17 +172,20 @@ generalised/
 ├── LICENSE                 # Apache-2.0
 ├── requirements.txt
 ├── docs/
-│   └── perception-report.md
+│   ├── perception-report.md
+│   └── predictive-coding-report.md
 ├── perception/             # Classical baselines (P00–P02a)
 │   ├── stereo.py
 │   ├── hierarchy.py
 │   ├── module1_p01b.py
 │   └── stereo_stream.py
-├── experiments/            # MuJoCo 3D frozen ViT + JBU benchmarks
+├── experiments/            # MuJoCo 3D frozen ViT, JBU & Predictive Coding 3D
 │   ├── ch02_real_backbone.py
-│   └── ch02_pixel_sharp.py
-├── notebooks/              # Reproducible Colab T4 benchmark
-│   └── p02_ours_vs_siglip_pi.ipynb
+│   ├── ch02_pixel_sharp.py
+│   └── predictive_coding_stage1.py
+├── notebooks/              # Reproducible Colab T4 benchmarks
+│   ├── p02_ours_vs_siglip_pi.ipynb
+│   └── predictive_coding_stage1_colab.ipynb
 └── results/                # Versioned JSON metrics & diagnostic PNGs
 ```
 

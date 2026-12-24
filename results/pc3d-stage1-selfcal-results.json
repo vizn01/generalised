@@ -1,0 +1,469 @@
+{
+  "primary_slot": "siglip2_so400m",
+  "results_by_backbone": {
+    "dinov3_large": {
+      "backbone": "vit_large_patch16_dinov3.lvd1689m",
+      "params_m": 303.08,
+      "patch_grid": [
+        14,
+        14
+      ],
+      "device": "cuda",
+      "self_calibration": {
+        "localizer_sim_bg_q90": 0.773,
+        "localizer_sim_fg_q50": 0.8991,
+        "e_obj_med": 0.1682,
+        "e_out_med": 0.4394,
+        "tau_calibrated": 0.1803
+      },
+      "memory_views_per_obj": 8,
+      "feedforward_views_per_obj": 64,
+      "test_per_split": 40,
+      "elapsed_s": 327.35,
+      "results": {
+        "unseen_rot_pos": {
+          "feedforward_strong_256": {
+            "cls_acc_pct": 100.0,
+            "cls_acc_pct_std": 0.0,
+            "center_xy_med_err_cm": 3.56,
+            "yaw_med_err_deg": 6.32,
+            "yaw_med_err_deg_std": 0.78,
+            "hidden_3d_med_err_cm": 2.26,
+            "hidden_3d_med_err_cm_std": 0.1,
+            "hidden_within_3cm_pct": 66.67,
+            "hidden_within_3cm_pct_std": 6.29,
+            "strict_zero_px_count": 4,
+            "strict_zero_px_hidden_cm": 2.27,
+            "strict_zero_px_hidden_cm_std": 0.55,
+            "strict_zero_px_within_3cm_pct": 83.33,
+            "strict_zero_px_yaw_deg": 8.13,
+            "infer_ms_per_obj": 2.68
+          },
+          "static_2d_memory": {
+            "cls_acc_pct": 92.5,
+            "center_xy_med_err_cm": 3.56,
+            "yaw_med_err_deg": 21.57,
+            "hidden_3d_med_err_cm": 5.49,
+            "hidden_within_3cm_pct": 15.0,
+            "strict_zero_px_count": 4,
+            "strict_zero_px_hidden_cm": 4.23,
+            "strict_zero_px_within_3cm_pct": 25.0,
+            "strict_zero_px_yaw_deg": 14.17,
+            "infer_ms_per_obj": 2.96
+          },
+          "coarse_3d_sweep_only": {
+            "cls_acc_pct": 97.5,
+            "center_xy_med_err_cm": 3.56,
+            "yaw_med_err_deg": 17.47,
+            "hidden_3d_med_err_cm": 3.84,
+            "hidden_within_3cm_pct": 42.5,
+            "strict_zero_px_count": 4,
+            "strict_zero_px_hidden_cm": 3.65,
+            "strict_zero_px_within_3cm_pct": 25.0,
+            "strict_zero_px_yaw_deg": 11.58,
+            "infer_ms_per_obj": 13.66
+          },
+          "predictive_coding_3d": {
+            "cls_acc_pct": 100.0,
+            "center_xy_med_err_cm": 1.13,
+            "yaw_med_err_deg": 11.41,
+            "hidden_3d_med_err_cm": 1.99,
+            "hidden_within_3cm_pct": 80.0,
+            "strict_zero_px_count": 4,
+            "strict_zero_px_hidden_cm": 2.89,
+            "strict_zero_px_within_3cm_pct": 50.0,
+            "strict_zero_px_yaw_deg": 15.82,
+            "infer_ms_per_obj": 65.13,
+            "pc_err_curve": [
+              0.1352,
+              0.1326,
+              0.1312,
+              0.1303,
+              0.1297,
+              0.129,
+              0.1288,
+              0.1284,
+              0.1283,
+              0.1282,
+              0.1281,
+              0.1281,
+              0.128
+            ]
+          }
+        },
+        "heavy_occlusion": {
+          "feedforward_strong_256": {
+            "cls_acc_pct": 45.0,
+            "cls_acc_pct_std": 5.0,
+            "center_xy_med_err_cm": 15.03,
+            "yaw_med_err_deg": 80.28,
+            "yaw_med_err_deg_std": 1.19,
+            "hidden_3d_med_err_cm": 6.88,
+            "hidden_3d_med_err_cm_std": 0.62,
+            "hidden_within_3cm_pct": 6.67,
+            "hidden_within_3cm_pct_std": 5.2,
+            "strict_zero_px_count": 17,
+            "strict_zero_px_hidden_cm": 7.09,
+            "strict_zero_px_hidden_cm_std": 1.26,
+            "strict_zero_px_within_3cm_pct": 7.87,
+            "strict_zero_px_yaw_deg": 83.59,
+            "infer_ms_per_obj": 2.38
+          },
+          "static_2d_memory": {
+            "cls_acc_pct": 42.5,
+            "center_xy_med_err_cm": 15.03,
+            "yaw_med_err_deg": 91.16,
+            "hidden_3d_med_err_cm": 8.94,
+            "hidden_within_3cm_pct": 10.0,
+            "strict_zero_px_count": 17,
+            "strict_zero_px_hidden_cm": 9.26,
+            "strict_zero_px_within_3cm_pct": 5.9,
+            "strict_zero_px_yaw_deg": 72.27,
+            "infer_ms_per_obj": 2.6
+          },
+          "coarse_3d_sweep_only": {
+            "cls_acc_pct": 40.0,
+            "center_xy_med_err_cm": 15.03,
+            "yaw_med_err_deg": 63.58,
+            "hidden_3d_med_err_cm": 11.11,
+            "hidden_within_3cm_pct": 2.5,
+            "strict_zero_px_count": 17,
+            "strict_zero_px_hidden_cm": 15.92,
+            "strict_zero_px_within_3cm_pct": 0.0,
+            "strict_zero_px_yaw_deg": 64.44,
+            "infer_ms_per_obj": 9.62
+          },
+          "predictive_coding_3d": {
+            "cls_acc_pct": 50.0,
+            "center_xy_med_err_cm": 7.39,
+            "yaw_med_err_deg": 62.5,
+            "hidden_3d_med_err_cm": 5.88,
+            "hidden_within_3cm_pct": 27.5,
+            "strict_zero_px_count": 17,
+            "strict_zero_px_hidden_cm": 9.71,
+            "strict_zero_px_within_3cm_pct": 5.9,
+            "strict_zero_px_yaw_deg": 101.56,
+            "infer_ms_per_obj": 75.16,
+            "pc_err_curve": [
+              0.1596,
+              0.1583,
+              0.1575,
+              0.1571,
+              0.1569,
+              0.1566,
+              0.1564,
+              0.1562,
+              0.1561,
+              0.156,
+              0.156,
+              0.1559,
+              0.1559
+            ]
+          }
+        },
+        "ood_pitch_light_occ": {
+          "feedforward_strong_256": {
+            "cls_acc_pct": 54.17,
+            "cls_acc_pct_std": 1.44,
+            "center_xy_med_err_cm": 13.71,
+            "yaw_med_err_deg": 77.17,
+            "yaw_med_err_deg_std": 5.51,
+            "hidden_3d_med_err_cm": 7.27,
+            "hidden_3d_med_err_cm_std": 0.23,
+            "hidden_within_3cm_pct": 7.5,
+            "hidden_within_3cm_pct_std": 5.0,
+            "strict_zero_px_count": 12,
+            "strict_zero_px_hidden_cm": 5.46,
+            "strict_zero_px_hidden_cm_std": 0.57,
+            "strict_zero_px_within_3cm_pct": 11.1,
+            "strict_zero_px_yaw_deg": 82.54,
+            "infer_ms_per_obj": 3.1
+          },
+          "static_2d_memory": {
+            "cls_acc_pct": 50.0,
+            "center_xy_med_err_cm": 13.71,
+            "yaw_med_err_deg": 72.03,
+            "hidden_3d_med_err_cm": 7.45,
+            "hidden_within_3cm_pct": 10.0,
+            "strict_zero_px_count": 12,
+            "strict_zero_px_hidden_cm": 7.07,
+            "strict_zero_px_within_3cm_pct": 0.0,
+            "strict_zero_px_yaw_deg": 107.55,
+            "infer_ms_per_obj": 31.23
+          },
+          "coarse_3d_sweep_only": {
+            "cls_acc_pct": 47.5,
+            "center_xy_med_err_cm": 13.71,
+            "yaw_med_err_deg": 77.08,
+            "hidden_3d_med_err_cm": 13.85,
+            "hidden_within_3cm_pct": 10.0,
+            "strict_zero_px_count": 12,
+            "strict_zero_px_hidden_cm": 17.15,
+            "strict_zero_px_within_3cm_pct": 0.0,
+            "strict_zero_px_yaw_deg": 77.08,
+            "infer_ms_per_obj": 15.06
+          },
+          "predictive_coding_3d": {
+            "cls_acc_pct": 52.5,
+            "center_xy_med_err_cm": 6.91,
+            "yaw_med_err_deg": 53.01,
+            "hidden_3d_med_err_cm": 6.76,
+            "hidden_within_3cm_pct": 32.5,
+            "strict_zero_px_count": 12,
+            "strict_zero_px_hidden_cm": 9.57,
+            "strict_zero_px_within_3cm_pct": 16.7,
+            "strict_zero_px_yaw_deg": 133.02,
+            "infer_ms_per_obj": 66.43,
+            "pc_err_curve": [
+              0.1662,
+              0.1647,
+              0.1638,
+              0.1632,
+              0.1628,
+              0.1625,
+              0.1624,
+              0.1623,
+              0.1621,
+              0.1621,
+              0.162,
+              0.162,
+              0.162
+            ]
+          }
+        }
+      }
+    },
+    "siglip2_so400m": {
+      "backbone": "vit_so400m_patch14_siglip_224.v2_webli",
+      "params_m": 427.68,
+      "patch_grid": [
+        16,
+        16
+      ],
+      "device": "cuda",
+      "self_calibration": {
+        "localizer_sim_bg_q90": 0.7333,
+        "localizer_sim_fg_q50": 0.8092,
+        "e_obj_med": 0.3573,
+        "e_out_med": 0.7694,
+        "tau_calibrated": 0.3879
+      },
+      "memory_views_per_obj": 8,
+      "feedforward_views_per_obj": 64,
+      "test_per_split": 40,
+      "elapsed_s": 346.72,
+      "results": {
+        "unseen_rot_pos": {
+          "feedforward_strong_256": {
+            "cls_acc_pct": 100.0,
+            "cls_acc_pct_std": 0.0,
+            "center_xy_med_err_cm": 4.23,
+            "yaw_med_err_deg": 7.02,
+            "yaw_med_err_deg_std": 0.64,
+            "hidden_3d_med_err_cm": 2.13,
+            "hidden_3d_med_err_cm_std": 0.15,
+            "hidden_within_3cm_pct": 75.0,
+            "hidden_within_3cm_pct_std": 6.61,
+            "strict_zero_px_count": 4,
+            "strict_zero_px_hidden_cm": 1.96,
+            "strict_zero_px_hidden_cm_std": 0.12,
+            "strict_zero_px_within_3cm_pct": 75.0,
+            "strict_zero_px_yaw_deg": 5.05,
+            "infer_ms_per_obj": 3.49
+          },
+          "static_2d_memory": {
+            "cls_acc_pct": 100.0,
+            "center_xy_med_err_cm": 4.23,
+            "yaw_med_err_deg": 21.97,
+            "hidden_3d_med_err_cm": 5.47,
+            "hidden_within_3cm_pct": 22.5,
+            "strict_zero_px_count": 4,
+            "strict_zero_px_hidden_cm": 7.03,
+            "strict_zero_px_within_3cm_pct": 0.0,
+            "strict_zero_px_yaw_deg": 27.98,
+            "infer_ms_per_obj": 3.84
+          },
+          "coarse_3d_sweep_only": {
+            "cls_acc_pct": 100.0,
+            "center_xy_med_err_cm": 4.23,
+            "yaw_med_err_deg": 17.23,
+            "hidden_3d_med_err_cm": 4.98,
+            "hidden_within_3cm_pct": 30.0,
+            "strict_zero_px_count": 4,
+            "strict_zero_px_hidden_cm": 6.97,
+            "strict_zero_px_within_3cm_pct": 0.0,
+            "strict_zero_px_yaw_deg": 27.98,
+            "infer_ms_per_obj": 13.06
+          },
+          "predictive_coding_3d": {
+            "cls_acc_pct": 100.0,
+            "center_xy_med_err_cm": 1.48,
+            "yaw_med_err_deg": 10.37,
+            "hidden_3d_med_err_cm": 1.83,
+            "hidden_within_3cm_pct": 85.0,
+            "strict_zero_px_count": 4,
+            "strict_zero_px_hidden_cm": 2.98,
+            "strict_zero_px_within_3cm_pct": 75.0,
+            "strict_zero_px_yaw_deg": 12.59,
+            "infer_ms_per_obj": 81.37,
+            "pc_err_curve": [
+              0.3056,
+              0.2998,
+              0.2974,
+              0.296,
+              0.2944,
+              0.2935,
+              0.2928,
+              0.2923,
+              0.2918,
+              0.2916,
+              0.2915,
+              0.2914,
+              0.2912
+            ]
+          }
+        },
+        "heavy_occlusion": {
+          "feedforward_strong_256": {
+            "cls_acc_pct": 56.67,
+            "cls_acc_pct_std": 2.89,
+            "center_xy_med_err_cm": 11.93,
+            "yaw_med_err_deg": 55.47,
+            "yaw_med_err_deg_std": 8.59,
+            "hidden_3d_med_err_cm": 6.8,
+            "hidden_3d_med_err_cm_std": 0.36,
+            "hidden_within_3cm_pct": 7.5,
+            "hidden_within_3cm_pct_std": 2.5,
+            "strict_zero_px_count": 17,
+            "strict_zero_px_hidden_cm": 7.23,
+            "strict_zero_px_hidden_cm_std": 0.36,
+            "strict_zero_px_within_3cm_pct": 3.93,
+            "strict_zero_px_yaw_deg": 64.37,
+            "infer_ms_per_obj": 3.78
+          },
+          "static_2d_memory": {
+            "cls_acc_pct": 60.0,
+            "center_xy_med_err_cm": 11.93,
+            "yaw_med_err_deg": 62.55,
+            "hidden_3d_med_err_cm": 7.76,
+            "hidden_within_3cm_pct": 12.5,
+            "strict_zero_px_count": 17,
+            "strict_zero_px_hidden_cm": 10.1,
+            "strict_zero_px_within_3cm_pct": 5.9,
+            "strict_zero_px_yaw_deg": 77.34,
+            "infer_ms_per_obj": 46.77
+          },
+          "coarse_3d_sweep_only": {
+            "cls_acc_pct": 55.0,
+            "center_xy_med_err_cm": 11.93,
+            "yaw_med_err_deg": 76.26,
+            "hidden_3d_med_err_cm": 10.14,
+            "hidden_within_3cm_pct": 10.0,
+            "strict_zero_px_count": 17,
+            "strict_zero_px_hidden_cm": 11.64,
+            "strict_zero_px_within_3cm_pct": 0.0,
+            "strict_zero_px_yaw_deg": 83.18,
+            "infer_ms_per_obj": 15.11
+          },
+          "predictive_coding_3d": {
+            "cls_acc_pct": 70.0,
+            "center_xy_med_err_cm": 5.82,
+            "yaw_med_err_deg": 61.92,
+            "hidden_3d_med_err_cm": 7.46,
+            "hidden_within_3cm_pct": 22.5,
+            "strict_zero_px_count": 17,
+            "strict_zero_px_hidden_cm": 10.39,
+            "strict_zero_px_within_3cm_pct": 11.8,
+            "strict_zero_px_yaw_deg": 67.25,
+            "infer_ms_per_obj": 72.87,
+            "pc_err_curve": [
+              0.3545,
+              0.3511,
+              0.3502,
+              0.3494,
+              0.3486,
+              0.3482,
+              0.348,
+              0.3476,
+              0.3475,
+              0.3473,
+              0.3472,
+              0.3471,
+              0.3471
+            ]
+          }
+        },
+        "ood_pitch_light_occ": {
+          "feedforward_strong_256": {
+            "cls_acc_pct": 60.83,
+            "cls_acc_pct_std": 1.44,
+            "center_xy_med_err_cm": 9.68,
+            "yaw_med_err_deg": 52.97,
+            "yaw_med_err_deg_std": 4.35,
+            "hidden_3d_med_err_cm": 6.53,
+            "hidden_3d_med_err_cm_std": 0.51,
+            "hidden_within_3cm_pct": 5.83,
+            "hidden_within_3cm_pct_std": 3.82,
+            "strict_zero_px_count": 12,
+            "strict_zero_px_hidden_cm": 5.98,
+            "strict_zero_px_hidden_cm_std": 0.13,
+            "strict_zero_px_within_3cm_pct": 8.3,
+            "strict_zero_px_yaw_deg": 95.41,
+            "infer_ms_per_obj": 3.26
+          },
+          "static_2d_memory": {
+            "cls_acc_pct": 57.5,
+            "center_xy_med_err_cm": 9.68,
+            "yaw_med_err_deg": 69.54,
+            "hidden_3d_med_err_cm": 8.12,
+            "hidden_within_3cm_pct": 10.0,
+            "strict_zero_px_count": 12,
+            "strict_zero_px_hidden_cm": 8.45,
+            "strict_zero_px_within_3cm_pct": 16.7,
+            "strict_zero_px_yaw_deg": 124.12,
+            "infer_ms_per_obj": 3.71
+          },
+          "coarse_3d_sweep_only": {
+            "cls_acc_pct": 55.0,
+            "center_xy_med_err_cm": 9.68,
+            "yaw_med_err_deg": 70.18,
+            "hidden_3d_med_err_cm": 10.07,
+            "hidden_within_3cm_pct": 10.0,
+            "strict_zero_px_count": 12,
+            "strict_zero_px_hidden_cm": 10.07,
+            "strict_zero_px_within_3cm_pct": 8.3,
+            "strict_zero_px_yaw_deg": 77.42,
+            "infer_ms_per_obj": 11.41
+          },
+          "predictive_coding_3d": {
+            "cls_acc_pct": 77.5,
+            "center_xy_med_err_cm": 3.11,
+            "yaw_med_err_deg": 21.75,
+            "hidden_3d_med_err_cm": 3.95,
+            "hidden_within_3cm_pct": 35.0,
+            "strict_zero_px_count": 12,
+            "strict_zero_px_hidden_cm": 6.49,
+            "strict_zero_px_within_3cm_pct": 16.7,
+            "strict_zero_px_yaw_deg": 45.93,
+            "infer_ms_per_obj": 72.29,
+            "pc_err_curve": [
+              0.3605,
+              0.3569,
+              0.3561,
+              0.3554,
+              0.3546,
+              0.3541,
+              0.3538,
+              0.3535,
+              0.3534,
+              0.3533,
+              0.3532,
+              0.3531,
+              0.3531
+            ]
+          }
+        }
+      }
+    }
+  }
+}
