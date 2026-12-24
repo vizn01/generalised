@@ -2,7 +2,7 @@
 
 **Generalised** is an independent solo research project where I'm building and testing modular, neuroscience-inspired architectures for **general-purpose robots** — from perception and spatial understanding to memory, world modeling, attention, reasoning, and action. Each module is developed and benchmarked in controlled simulation before being released here.
 
-> **Current release (v1.1 — Perception + Predictive Coding 3D Viewpoint Invariance):** Covers the reproducible perception benchmarks (`P00`–`P02-vs-Pi`) and the Stage-1 Predictive Coding 3D mental-rotation benchmark across `DINOv2-S`, `DINOv3-L`, and `SigLIP2 So400m`. Additional modules (world modeling, attention, reasoning, and control) will be published as they reach verified milestones.
+> **Current release (v1.2 — Perception + Predictive Coding 3D/6D):** Covers the reproducible perception benchmarks (`P00`–`P02-vs-Pi`), the Stage-1 Predictive Coding 3D viewpoint benchmark (`DINOv2-S`, `DINOv3-L`, `SigLIP2 So400m`), and real-world 6-DoF validation on the official **BOP19 LM-O** Kinect RGB-D dataset (`53.1%` AR across `711` occluded instances, zero pose training). Additional modules (world modeling, attention, reasoning, and control) will be published as they reach verified milestones.
 
 ---
 
@@ -108,7 +108,22 @@ Rather than forcing a single feedforward pass to be viewpoint-invariant, this ex
 - **Clean unseen pose (`unseen_rot_pos`, hidden ≤ 3 cm):** `predictive_coding_3d` (32 views) also beat `feedforward_strong_256` (256 views) across all three backbones: **89.3%** vs 67.9% (`DINOv2-S`), **80.0%** vs 66.7% (`DINOv3-L`), and **85.0%** vs 75.0% (`SigLIP2 So400m`).
 - **Self-calibration ablation:** Replacing a fixed $\tau = 0.28$ with self-calibrated $\tau^*$ cut `SigLIP2` OOD hidden-point error in half (`8.74 → 3.95 cm`) and lifted clean unseen `≤ 3 cm` from `52.5% → 85.0%`; GPU-batching cut per-object runtime `14.6×–25.5×` (`~66–72 ms/obj`).
 
-Full report, ablations, and limitations: [docs/predictive-coding-report.md](docs/predictive-coding-report.md).
+### Real-World 6-DoF Validation: Official BOP19 LM-O Kinect RGB-D (`711` Occluded Instances, Zero Training)
+
+Upgrading from 3-DoF tabletop yaw to full **6-DoF $SE(3)$** with 8-roll alignment, closed-form front-surface translation alignment ($t_{\text{aligned}}(R) = c_{\text{obs}} - c_{\text{front}}(R)$), and bidirectional occlusion-aware depth error reaches **`53.1%` BOP AR** (`53.9%` `ADD(-S) 0.1d`, **`0.89 cm`** median 3D translation, **`14.1°`** median rotation) on **711 real occluded Microsoft Kinect instances** (100 uniform frames, all 8 household objects, frozen `21.6M` `DINOv2-S/14`, **zero pose training**):
+
+![Real-World BOP19 LM-O Results](results/bop-lmo-sota-diagnostic.png)
+
+| Variant (`DINOv2-S/14` frozen) | `ADD(-S) 0.1d` | `AR (MSSD+MSPD)` | `10° / 5 cm` | Med Rot | Med Trans |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `template_2d_retrieval` | 0.0% | **5.0%** | 0.1% | 140.6° | 2.83 cm |
+| `coarse_3d_sweep_rgb` (`k = 0`) | 0.1% | **6.1%** | 0.1% | 132.0° | 2.83 cm |
+| `predictive_coding_6d_rgb` | 1.1% | **17.5%** | 3.4% | 103.0° | 2.53 cm |
+| **`predictive_coding_6d_rgbd`** | **53.9%** | **53.1%** (**10.7×**) | **39.8%** | **14.1°** | **0.89 cm** |
+
+*(Scope note: my runs use oracle 2D `mask_visib` and report `MSSD+MSPD` AR without `VSD`, whereas published trained SOTA anchors like FoundationPose `78.8%` use CNOS 2D detections and full `VSD+MSSD+MSPD` AR.)*
+
+Full report, ablations, per-object table, and limitations: [docs/predictive-coding-report.md](docs/predictive-coding-report.md).
 
 ---
 
@@ -154,11 +169,15 @@ python3 -m experiments.ch02_pixel_sharp --train-scenes 60 --eval-scenes 30
 ### 3. `SigLIP So400m` vs. `DINOv2-L` + JBU (free Google Colab T4 GPU)
 Open [notebooks/p02_ours_vs_siglip_pi.ipynb](notebooks/p02_ours_vs_siglip_pi.ipynb) in Google Colab, select **T4 GPU**, and run all cells. No API keys or private credentials are required.
 
-### 4. Predictive Coding 3D Viewpoint Invariance (local MPS/GPU or Colab T4)
+### 4. Predictive Coding 3D & Real-World BOP19 LM-O 6-DoF
 ```sh
-# Local (DINOv2-S/14, zero GT center & zero GT depth)
+# Local 3-DoF Stage-1 (DINOv2-S/14, zero GT center & zero GT depth)
 python3 -m experiments.predictive_coding_stage1 --test-per-split 28 --ff-train-per-obj 64 \
   --save-hero results/pc3d-stage1-m2-hero.png
+
+# Real-world 6-DoF BOP19 LM-O (after downloading bop-benchmark/lmo)
+python3 -m experiments.bop_lmo_benchmark --data-dir /path/to/bop_lmo --max-frames 100 \
+  --save-figure results/bop-lmo-sota-diagnostic.png
 ```
 For `DINOv3-L` + `SigLIP2 So400m` on a free T4 GPU, open [notebooks/predictive_coding_stage1_colab.ipynb](notebooks/predictive_coding_stage1_colab.ipynb) in Google Colab and run all cells.
 
@@ -179,10 +198,11 @@ generalised/
 │   ├── hierarchy.py
 │   ├── module1_p01b.py
 │   └── stereo_stream.py
-├── experiments/            # MuJoCo 3D frozen ViT, JBU & Predictive Coding 3D
+├── experiments/            # MuJoCo 3D frozen ViT, JBU, PC-3D & BOP19 LM-O 6-DoF
 │   ├── ch02_real_backbone.py
 │   ├── ch02_pixel_sharp.py
-│   └── predictive_coding_stage1.py
+│   ├── predictive_coding_stage1.py
+│   └── bop_lmo_benchmark.py
 ├── notebooks/              # Reproducible Colab T4 benchmarks
 │   ├── p02_ours_vs_siglip_pi.ipynb
 │   └── predictive_coding_stage1_colab.ipynb

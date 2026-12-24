@@ -1,0 +1,176 @@
+{
+  "dataset": "BOP19 LM-O (LINEMOD-Occlusion, real Kinect RGB-D)",
+  "protocol": "Oracle 2D mask/bbox + CAD-rendered canonical reference views (zero test images in memory)",
+  "backbone": "vit_small_patch14_reg4_dinov2.lvd142m",
+  "device": "mps",
+  "frames_evaluated": 100,
+  "ref_views_per_obj": 24,
+  "min_visib_filter": 0.1,
+  "huber_cap_calibrated": 0.78,
+  "memory_build_s": 7.49,
+  "results": {
+    "template_2d_retrieval": {
+      "n_instances": 711,
+      "add_01d_pct": 0.0,
+      "ar_mssd_pct": 2.97,
+      "ar_mspd_pct": 6.99,
+      "ar_mssd_mspd_pct": 4.98,
+      "acc_5deg_5cm_pct": 0.0,
+      "acc_10deg_5cm_pct": 0.14,
+      "rot_med_deg": 140.57,
+      "trans_med_cm": 2.83,
+      "infer_ms_per_obj": 0.88
+    },
+    "coarse_3d_sweep_rgb": {
+      "n_instances": 711,
+      "add_01d_pct": 0.14,
+      "ar_mssd_pct": 4.3,
+      "ar_mspd_pct": 7.93,
+      "ar_mssd_mspd_pct": 6.12,
+      "acc_5deg_5cm_pct": 0.0,
+      "acc_10deg_5cm_pct": 0.14,
+      "rot_med_deg": 132.04,
+      "trans_med_cm": 2.83,
+      "infer_ms_per_obj": 99.88
+    },
+    "predictive_coding_6d_rgb": {
+      "n_instances": 711,
+      "add_01d_pct": 1.13,
+      "ar_mssd_pct": 11.79,
+      "ar_mspd_pct": 23.29,
+      "ar_mssd_mspd_pct": 17.54,
+      "acc_5deg_5cm_pct": 0.98,
+      "acc_10deg_5cm_pct": 3.38,
+      "rot_med_deg": 103.04,
+      "trans_med_cm": 2.53,
+      "infer_ms_per_obj": 344.4
+    },
+    "predictive_coding_6d_rgbd": {
+      "n_instances": 711,
+      "add_01d_pct": 53.87,
+      "ar_mssd_pct": 51.27,
+      "ar_mspd_pct": 54.99,
+      "ar_mssd_mspd_pct": 53.13,
+      "acc_5deg_5cm_pct": 16.6,
+      "acc_10deg_5cm_pct": 39.8,
+      "rot_med_deg": 14.08,
+      "trans_med_cm": 0.89,
+      "infer_ms_per_obj": 403.89
+    }
+  },
+  "per_object_pc6d_rgbd": {
+    "ape": {
+      "n_instances": 89,
+      "add_01d_pct": 55.06,
+      "ar_mssd_pct": 56.18,
+      "ar_mspd_pct": 67.75,
+      "ar_mssd_mspd_pct": 61.97,
+      "acc_5deg_5cm_pct": 17.98,
+      "acc_10deg_5cm_pct": 48.31,
+      "rot_med_deg": 10.46,
+      "trans_med_cm": 0.81,
+      "infer_ms_per_obj": 0.0
+    },
+    "can": {
+      "n_instances": 99,
+      "add_01d_pct": 78.79,
+      "ar_mssd_pct": 73.03,
+      "ar_mspd_pct": 72.73,
+      "ar_mssd_mspd_pct": 72.88,
+      "acc_5deg_5cm_pct": 48.48,
+      "acc_10deg_5cm_pct": 75.76,
+      "rot_med_deg": 5.42,
+      "trans_med_cm": 0.64,
+      "infer_ms_per_obj": 0.0
+    },
+    "cat": {
+      "n_instances": 81,
+      "add_01d_pct": 40.74,
+      "ar_mssd_pct": 36.79,
+      "ar_mspd_pct": 43.83,
+      "ar_mssd_mspd_pct": 40.31,
+      "acc_5deg_5cm_pct": 12.35,
+      "acc_10deg_5cm_pct": 29.63,
+      "rot_med_deg": 79.93,
+      "trans_med_cm": 1.36,
+      "infer_ms_per_obj": 0.0
+    },
+    "driller": {
+      "n_instances": 100,
+      "add_01d_pct": 77.0,
+      "ar_mssd_pct": 71.9,
+      "ar_mspd_pct": 67.6,
+      "ar_mssd_mspd_pct": 69.75,
+      "acc_5deg_5cm_pct": 21.0,
+      "acc_10deg_5cm_pct": 55.0,
+      "rot_med_deg": 8.92,
+      "trans_med_cm": 1.12,
+      "infer_ms_per_obj": 0.0
+    },
+    "duck": {
+      "n_instances": 92,
+      "add_01d_pct": 40.22,
+      "ar_mssd_pct": 38.26,
+      "ar_mspd_pct": 46.96,
+      "ar_mssd_mspd_pct": 42.61,
+      "acc_5deg_5cm_pct": 4.35,
+      "acc_10deg_5cm_pct": 22.83,
+      "rot_med_deg": 40.58,
+      "trans_med_cm": 0.82,
+      "infer_ms_per_obj": 0.0
+    },
+    "eggbox": {
+      "n_instances": 86,
+      "add_01d_pct": 33.72,
+      "ar_mssd_pct": 31.63,
+      "ar_mspd_pct": 38.37,
+      "ar_mssd_mspd_pct": 35.0,
+      "acc_5deg_5cm_pct": 0.0,
+      "acc_10deg_5cm_pct": 17.44,
+      "rot_med_deg": 78.28,
+      "trans_med_cm": 1.24,
+      "infer_ms_per_obj": 0.0
+    },
+    "glue": {
+      "n_instances": 64,
+      "add_01d_pct": 73.44,
+      "ar_mssd_pct": 74.84,
+      "ar_mspd_pct": 75.16,
+      "ar_mssd_mspd_pct": 75.0,
+      "acc_5deg_5cm_pct": 28.12,
+      "acc_10deg_5cm_pct": 53.12,
+      "rot_med_deg": 8.81,
+      "trans_med_cm": 0.85,
+      "infer_ms_per_obj": 0.0
+    },
+    "holepuncher": {
+      "n_instances": 100,
+      "add_01d_pct": 33.0,
+      "ar_mssd_pct": 30.2,
+      "ar_mspd_pct": 31.3,
+      "ar_mssd_mspd_pct": 30.75,
+      "acc_5deg_5cm_pct": 1.0,
+      "acc_10deg_5cm_pct": 16.0,
+      "rot_med_deg": 168.35,
+      "trans_med_cm": 0.79,
+      "infer_ms_per_obj": 0.0
+    }
+  },
+  "published_sota_reference_anchors": {
+    "FoundationPose_RGBD_CVPR24": {
+      "modality": "RGB-D (CAD)",
+      "bop_ar_pct": 78.8,
+      "note": "arXiv:2312.08344 (CNOS det, full BOP AR)"
+    },
+    "MegaPose_RGBD_CoRL22": {
+      "modality": "RGB-D (CAD)",
+      "bop_ar_pct": 56.0,
+      "note": "BOP leaderboard reference (varies 56-62% by det)"
+    },
+    "GigaPose_RGB_CVPR24": {
+      "modality": "RGB (CAD)",
+      "bop_ar_pct": 59.8,
+      "note": "CVPR 2024 (with MegaPose refiner + CNOS)"
+    }
+  }
+}
