@@ -1,0 +1,500 @@
+{
+  "seed": 7,
+  "scenes_per_layout": 120,
+  "baseline_m": 0.12,
+  "resolution": [
+    320,
+    240
+  ],
+  "focal_px": 260.0,
+  "results": {
+    "separated_clean": {
+      "serial_s1": {
+        "near": {
+          "localized": 120,
+          "total": 120,
+          "coverage": 1.0,
+          "median_error_m": 0.005410715915942701,
+          "p90_error_m": 0.014358429878967205,
+          "within_5cm_rate": 1.0,
+          "median_center_px_error": 0.24221770104580248,
+          "identity_accuracy": 1.0,
+          "occlusion_accuracy": 0.9333333333333333
+        },
+        "far": {
+          "localized": 120,
+          "total": 120,
+          "coverage": 1.0,
+          "median_error_m": 0.015626193997406435,
+          "p90_error_m": 0.038677399316410406,
+          "within_5cm_rate": 0.9583333333333334,
+          "median_center_px_error": 0.24668141790460607,
+          "identity_accuracy": 1.0,
+          "occlusion_accuracy": 0.9416666666666667
+        }
+      },
+      "p01a_parallel": {
+        "near": {
+          "localized": 120,
+          "total": 120,
+          "coverage": 1.0,
+          "median_error_m": 0.004984391633044465,
+          "p90_error_m": 0.013169742056812383,
+          "within_5cm_rate": 1.0,
+          "median_center_px_error": 0.20744387431205757,
+          "identity_accuracy": 1.0,
+          "occlusion_accuracy": 1.0
+        },
+        "far": {
+          "localized": 120,
+          "total": 120,
+          "coverage": 1.0,
+          "median_error_m": 0.01411951941608975,
+          "p90_error_m": 0.038664368954305084,
+          "within_5cm_rate": 0.95,
+          "median_center_px_error": 0.19548206257243278,
+          "identity_accuracy": 1.0,
+          "occlusion_accuracy": 0.95
+        }
+      },
+      "p01b_distributed_only": {
+        "near": {
+          "localized": 120,
+          "total": 120,
+          "coverage": 1.0,
+          "median_error_m": 0.005200328215122809,
+          "p90_error_m": 0.014358429878967205,
+          "within_5cm_rate": 1.0,
+          "median_center_px_error": 0.23684803210431388,
+          "identity_accuracy": 1.0,
+          "occlusion_accuracy": 1.0
+        },
+        "far": {
+          "localized": 120,
+          "total": 120,
+          "coverage": 1.0,
+          "median_error_m": 0.015625426254556613,
+          "p90_error_m": 0.038664368954305084,
+          "within_5cm_rate": 0.9583333333333334,
+          "median_center_px_error": 0.23943777558691837,
+          "identity_accuracy": 1.0,
+          "occlusion_accuracy": 0.95
+        }
+      },
+      "p01b_precision_only": {
+        "near": {
+          "localized": 120,
+          "total": 120,
+          "coverage": 1.0,
+          "median_error_m": 0.005308230337386998,
+          "p90_error_m": 0.014358429878967205,
+          "within_5cm_rate": 1.0,
+          "median_center_px_error": 0.24098410299815742,
+          "identity_accuracy": 1.0,
+          "occlusion_accuracy": 1.0
+        },
+        "far": {
+          "localized": 120,
+          "total": 120,
+          "coverage": 1.0,
+          "median_error_m": 0.01562542620724416,
+          "p90_error_m": 0.038677399316410406,
+          "within_5cm_rate": 0.9583333333333334,
+          "median_center_px_error": 0.24668141790460607,
+          "identity_accuracy": 1.0,
+          "occlusion_accuracy": 0.95
+        }
+      },
+      "p01b_full": {
+        "near": {
+          "localized": 120,
+          "total": 120,
+          "coverage": 1.0,
+          "median_error_m": 0.005308230337386998,
+          "p90_error_m": 0.014358429878967205,
+          "within_5cm_rate": 1.0,
+          "median_center_px_error": 0.24098410299815742,
+          "identity_accuracy": 1.0,
+          "occlusion_accuracy": 1.0
+        },
+        "far": {
+          "localized": 120,
+          "total": 120,
+          "coverage": 1.0,
+          "median_error_m": 0.01562542620724416,
+          "p90_error_m": 0.038677399316410406,
+          "within_5cm_rate": 0.9583333333333334,
+          "median_center_px_error": 0.24668141790460607,
+          "identity_accuracy": 1.0,
+          "occlusion_accuracy": 0.95
+        }
+      }
+    },
+    "occlusion_clean": {
+      "serial_s1": {
+        "near": {
+          "localized": 120,
+          "total": 120,
+          "coverage": 1.0,
+          "median_error_m": 0.0075377960893424235,
+          "p90_error_m": 0.020816333262818745,
+          "within_5cm_rate": 1.0,
+          "median_center_px_error": 0.2562365789537284,
+          "identity_accuracy": 1.0,
+          "occlusion_accuracy": 0.075
+        },
+        "far": {
+          "localized": 111,
+          "total": 120,
+          "coverage": 0.925,
+          "median_error_m": 0.015502225869635037,
+          "p90_error_m": 0.04734652738893743,
+          "within_5cm_rate": 0.8333333333333334,
+          "median_center_px_error": 0.2904218186130318,
+          "identity_accuracy": 0.925,
+          "occlusion_accuracy": 0.3333333333333333
+        }
+      },
+      "p01a_parallel": {
+        "near": {
+          "localized": 120,
+          "total": 120,
+          "coverage": 1.0,
+          "median_error_m": 0.00498423840482482,
+          "p90_error_m": 0.013323220441563923,
+          "within_5cm_rate": 1.0,
+          "median_center_px_error": 0.20882357128568715,
+          "identity_accuracy": 1.0,
+          "occlusion_accuracy": 1.0
+        },
+        "far": {
+          "localized": 111,
+          "total": 120,
+          "coverage": 0.925,
+          "median_error_m": 0.018731679905810816,
+          "p90_error_m": 0.0572634317362633,
+          "within_5cm_rate": 0.8166666666666667,
+          "median_center_px_error": 0.32990195776533576,
+          "identity_accuracy": 0.925,
+          "occlusion_accuracy": 0.3333333333333333
+        }
+      },
+      "p01b_distributed_only": {
+        "near": {
+          "localized": 120,
+          "total": 120,
+          "coverage": 1.0,
+          "median_error_m": 0.005200328215122809,
+          "p90_error_m": 0.014540184190566343,
+          "within_5cm_rate": 1.0,
+          "median_center_px_error": 0.23787203217031655,
+          "identity_accuracy": 1.0,
+          "occlusion_accuracy": 1.0
+        },
+        "far": {
+          "localized": 111,
+          "total": 120,
+          "coverage": 0.925,
+          "median_error_m": 0.017961463985754537,
+          "p90_error_m": 0.05727783982893816,
+          "within_5cm_rate": 0.8166666666666667,
+          "median_center_px_error": 0.3330754888396311,
+          "identity_accuracy": 0.925,
+          "occlusion_accuracy": 0.3333333333333333
+        }
+      },
+      "p01b_precision_only": {
+        "near": {
+          "localized": 120,
+          "total": 120,
+          "coverage": 1.0,
+          "median_error_m": 0.005197463924747282,
+          "p90_error_m": 0.014540183531906867,
+          "within_5cm_rate": 1.0,
+          "median_center_px_error": 0.2409824509660981,
+          "identity_accuracy": 1.0,
+          "occlusion_accuracy": 1.0
+        },
+        "far": {
+          "localized": 111,
+          "total": 120,
+          "coverage": 0.925,
+          "median_error_m": 0.01795448107422033,
+          "p90_error_m": 0.05842649521398903,
+          "within_5cm_rate": 0.8083333333333333,
+          "median_center_px_error": 0.3347525604547594,
+          "identity_accuracy": 0.925,
+          "occlusion_accuracy": 0.3333333333333333
+        }
+      },
+      "p01b_full": {
+        "near": {
+          "localized": 120,
+          "total": 120,
+          "coverage": 1.0,
+          "median_error_m": 0.005197463924747282,
+          "p90_error_m": 0.014540183531906867,
+          "within_5cm_rate": 1.0,
+          "median_center_px_error": 0.2409824509660981,
+          "identity_accuracy": 1.0,
+          "occlusion_accuracy": 1.0
+        },
+        "far": {
+          "localized": 111,
+          "total": 120,
+          "coverage": 0.925,
+          "median_error_m": 0.01795448107422033,
+          "p90_error_m": 0.05842649521398903,
+          "within_5cm_rate": 0.8083333333333333,
+          "median_center_px_error": 0.3347525604547594,
+          "identity_accuracy": 0.925,
+          "occlusion_accuracy": 0.3333333333333333
+        }
+      }
+    },
+    "occlusion_noisy": {
+      "serial_s1": {
+        "near": {
+          "localized": 120,
+          "total": 120,
+          "coverage": 1.0,
+          "median_error_m": 0.007544314211951359,
+          "p90_error_m": 0.020816333262818745,
+          "within_5cm_rate": 1.0,
+          "median_center_px_error": 0.2562365789537284,
+          "identity_accuracy": 1.0,
+          "occlusion_accuracy": 0.075
+        },
+        "far": {
+          "localized": 111,
+          "total": 120,
+          "coverage": 0.925,
+          "median_error_m": 0.015502225869635037,
+          "p90_error_m": 0.04734652738893743,
+          "within_5cm_rate": 0.8333333333333334,
+          "median_center_px_error": 0.2904218186130318,
+          "identity_accuracy": 0.925,
+          "occlusion_accuracy": 0.3333333333333333
+        }
+      },
+      "p01a_parallel": {
+        "near": {
+          "localized": 120,
+          "total": 120,
+          "coverage": 1.0,
+          "median_error_m": 0.005015115189491881,
+          "p90_error_m": 0.01421765187819744,
+          "within_5cm_rate": 1.0,
+          "median_center_px_error": 0.212577445482785,
+          "identity_accuracy": 1.0,
+          "occlusion_accuracy": 1.0
+        },
+        "far": {
+          "localized": 111,
+          "total": 120,
+          "coverage": 0.925,
+          "median_error_m": 0.021067102044468083,
+          "p90_error_m": 0.05726343179477221,
+          "within_5cm_rate": 0.8166666666666667,
+          "median_center_px_error": 0.32586101811120477,
+          "identity_accuracy": 0.925,
+          "occlusion_accuracy": 0.3416666666666667
+        }
+      },
+      "p01b_distributed_only": {
+        "near": {
+          "localized": 120,
+          "total": 120,
+          "coverage": 1.0,
+          "median_error_m": 0.005287414215868385,
+          "p90_error_m": 0.014547981581119036,
+          "within_5cm_rate": 1.0,
+          "median_center_px_error": 0.2278617226863402,
+          "identity_accuracy": 1.0,
+          "occlusion_accuracy": 1.0
+        },
+        "far": {
+          "localized": 111,
+          "total": 120,
+          "coverage": 0.925,
+          "median_error_m": 0.019408291405678544,
+          "p90_error_m": 0.057265585614160334,
+          "within_5cm_rate": 0.8,
+          "median_center_px_error": 0.32586101811120477,
+          "identity_accuracy": 0.925,
+          "occlusion_accuracy": 0.3416666666666667
+        }
+      },
+      "p01b_precision_only": {
+        "near": {
+          "localized": 120,
+          "total": 120,
+          "coverage": 1.0,
+          "median_error_m": 0.005197464730272474,
+          "p90_error_m": 0.01454051346523311,
+          "within_5cm_rate": 1.0,
+          "median_center_px_error": 0.24034930912256064,
+          "identity_accuracy": 1.0,
+          "occlusion_accuracy": 1.0
+        },
+        "far": {
+          "localized": 111,
+          "total": 120,
+          "coverage": 0.925,
+          "median_error_m": 0.01982375930385003,
+          "p90_error_m": 0.05842649521398903,
+          "within_5cm_rate": 0.8083333333333333,
+          "median_center_px_error": 0.3331457982692407,
+          "identity_accuracy": 0.925,
+          "occlusion_accuracy": 0.3416666666666667
+        }
+      },
+      "p01b_full": {
+        "near": {
+          "localized": 120,
+          "total": 120,
+          "coverage": 1.0,
+          "median_error_m": 0.005197464730272474,
+          "p90_error_m": 0.01454051346523311,
+          "within_5cm_rate": 1.0,
+          "median_center_px_error": 0.24034930912256064,
+          "identity_accuracy": 1.0,
+          "occlusion_accuracy": 1.0
+        },
+        "far": {
+          "localized": 111,
+          "total": 120,
+          "coverage": 0.925,
+          "median_error_m": 0.01982375930385003,
+          "p90_error_m": 0.05842649521398903,
+          "within_5cm_rate": 0.8083333333333333,
+          "median_center_px_error": 0.3331457982692407,
+          "identity_accuracy": 0.925,
+          "occlusion_accuracy": 0.3416666666666667
+        }
+      }
+    },
+    "repeated_color_occluded": {
+      "serial_s1": {
+        "near": {
+          "localized": 54,
+          "total": 120,
+          "coverage": 0.45,
+          "median_error_m": 0.2125453516366944,
+          "p90_error_m": 0.31140913488668354,
+          "within_5cm_rate": 0.0,
+          "median_center_px_error": 4.102979020552652,
+          "identity_accuracy": 0.45,
+          "occlusion_accuracy": 0.45
+        },
+        "far": {
+          "localized": 66,
+          "total": 120,
+          "coverage": 0.55,
+          "median_error_m": 0.531687694803276,
+          "p90_error_m": 0.8610398500984147,
+          "within_5cm_rate": 0.008333333333333333,
+          "median_center_px_error": 7.567677413875099,
+          "identity_accuracy": 0.55,
+          "occlusion_accuracy": 0.0
+        }
+      },
+      "p01a_parallel": {
+        "near": {
+          "localized": 105,
+          "total": 120,
+          "coverage": 0.875,
+          "median_error_m": 0.029052770684747844,
+          "p90_error_m": 0.20080755435216374,
+          "within_5cm_rate": 0.48333333333333334,
+          "median_center_px_error": 1.0971885148974012,
+          "identity_accuracy": 0.9333333333333333,
+          "occlusion_accuracy": 0.5416666666666666
+        },
+        "far": {
+          "localized": 62,
+          "total": 120,
+          "coverage": 0.5166666666666667,
+          "median_error_m": 0.4139724810149212,
+          "p90_error_m": 0.9974680729053683,
+          "within_5cm_rate": 0.125,
+          "median_center_px_error": 6.280593715893006,
+          "identity_accuracy": 0.5333333333333333,
+          "occlusion_accuracy": 0.43333333333333335
+        }
+      },
+      "p01b_distributed_only": {
+        "near": {
+          "localized": 120,
+          "total": 120,
+          "coverage": 1.0,
+          "median_error_m": 0.029536325687197676,
+          "p90_error_m": 0.7520200498618606,
+          "within_5cm_rate": 0.5833333333333334,
+          "median_center_px_error": 0.7849326583180749,
+          "identity_accuracy": 1.0,
+          "occlusion_accuracy": 0.725
+        },
+        "far": {
+          "localized": 112,
+          "total": 120,
+          "coverage": 0.9333333333333333,
+          "median_error_m": 0.4616880765374095,
+          "p90_error_m": 2.449463286630885,
+          "within_5cm_rate": 0.25833333333333336,
+          "median_center_px_error": 6.197388800292709,
+          "identity_accuracy": 1.0,
+          "occlusion_accuracy": 0.6416666666666667
+        }
+      },
+      "p01b_precision_only": {
+        "near": {
+          "localized": 105,
+          "total": 120,
+          "coverage": 0.875,
+          "median_error_m": 0.09693726294312015,
+          "p90_error_m": 0.24317536555043873,
+          "within_5cm_rate": 0.3416666666666667,
+          "median_center_px_error": 2.0713365058388957,
+          "identity_accuracy": 0.9333333333333333,
+          "occlusion_accuracy": 0.5416666666666666
+        },
+        "far": {
+          "localized": 62,
+          "total": 120,
+          "coverage": 0.5166666666666667,
+          "median_error_m": 0.250538394586386,
+          "p90_error_m": 0.9973254715386277,
+          "within_5cm_rate": 0.15,
+          "median_center_px_error": 5.699097105168043,
+          "identity_accuracy": 0.5333333333333333,
+          "occlusion_accuracy": 0.43333333333333335
+        }
+      },
+      "p01b_full": {
+        "near": {
+          "localized": 120,
+          "total": 120,
+          "coverage": 1.0,
+          "median_error_m": 0.03719043342883109,
+          "p90_error_m": 0.752066696427901,
+          "within_5cm_rate": 0.575,
+          "median_center_px_error": 0.9533877461520337,
+          "identity_accuracy": 1.0,
+          "occlusion_accuracy": 0.725
+        },
+        "far": {
+          "localized": 112,
+          "total": 120,
+          "coverage": 0.9333333333333333,
+          "median_error_m": 0.46168639662813316,
+          "p90_error_m": 2.4494787336650226,
+          "within_5cm_rate": 0.25833333333333336,
+          "median_center_px_error": 6.197388800292709,
+          "identity_accuracy": 1.0,
+          "occlusion_accuracy": 0.6416666666666667
+        }
+      }
+    }
+  }
+}

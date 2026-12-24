@@ -1,0 +1,52 @@
+{
+  "device": "mps",
+  "jbu_ms_per_img": 7.19,
+  "results": {
+    "val_id": {
+      "blocky_nearest": {
+        "pixel_fg_miou": 0.5619864484040371,
+        "boundary_f1_2px": 0.4570842698814624,
+        "det_precision_iou50": 0.7,
+        "det_recall_iou50": 0.7,
+        "det_f1_iou50": 0.7
+      },
+      "smooth_bilinear": {
+        "pixel_fg_miou": 0.6494587139473407,
+        "boundary_f1_2px": 0.5811172507135539,
+        "det_precision_iou50": 0.9083333333333333,
+        "det_recall_iou50": 0.9083333333333333,
+        "det_f1_iou50": 0.9083333333333333
+      },
+      "jbu_pixel_sharp": {
+        "pixel_fg_miou": 0.8648101249230413,
+        "boundary_f1_2px": 0.907502233068204,
+        "det_precision_iou50": 1.0,
+        "det_recall_iou50": 1.0,
+        "det_f1_iou50": 1.0
+      }
+    },
+    "test_ood": {
+      "blocky_nearest": {
+        "pixel_fg_miou": 0.4887573169838928,
+        "boundary_f1_2px": 0.4236549963508985,
+        "det_precision_iou50": 0.49166666666666664,
+        "det_recall_iou50": 0.49166666666666664,
+        "det_f1_iou50": 0.49166666666666664
+      },
+      "smooth_bilinear": {
+        "pixel_fg_miou": 0.5596111043064476,
+        "boundary_f1_2px": 0.4654750103171173,
+        "det_precision_iou50": 0.7833333333333333,
+        "det_recall_iou50": 0.7833333333333333,
+        "det_f1_iou50": 0.7833333333333333
+      },
+      "jbu_pixel_sharp": {
+        "pixel_fg_miou": 0.7927760135225466,
+        "boundary_f1_2px": 0.8624065430838393,
+        "det_precision_iou50": 0.975,
+        "det_recall_iou50": 0.975,
+        "det_f1_iou50": 0.975
+      }
+    }
+  }
+}

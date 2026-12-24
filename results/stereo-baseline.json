@@ -1,0 +1,43 @@
+{
+  "seed": 7,
+  "scenes_per_layout": 120,
+  "baseline_m": 0.12,
+  "results": {
+    "separated": {
+      "near": {
+        "localized": 120,
+        "total": 120,
+        "coverage": 1.0,
+        "median_error_m": 0.011407557063045226,
+        "p90_error_m": 0.03694358795656174,
+        "within_5cm_rate": 0.9833333333333333
+      },
+      "far": {
+        "localized": 120,
+        "total": 120,
+        "coverage": 1.0,
+        "median_error_m": 0.03828527057999816,
+        "p90_error_m": 0.11438309979403906,
+        "within_5cm_rate": 0.6083333333333333
+      }
+    },
+    "occlusion_stress": {
+      "near": {
+        "localized": 120,
+        "total": 120,
+        "coverage": 1.0,
+        "median_error_m": 0.011407557063045226,
+        "p90_error_m": 0.03694358795656174,
+        "within_5cm_rate": 0.9833333333333333
+      },
+      "far": {
+        "localized": 100,
+        "total": 120,
+        "coverage": 0.8333333333333334,
+        "median_error_m": 0.4314015148852633,
+        "p90_error_m": 1.436969012928213,
+        "within_5cm_rate": 0.041666666666666664
+      }
+    }
+  }
+}
