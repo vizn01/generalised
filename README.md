@@ -4,6 +4,11 @@
 
 > **Current release (v1.1 — Perception & Predictive Coding):** Includes the reproducible perception benchmarks (`P00`–`P02-vs-Pi`) plus **3D & 6-DoF Predictive Coding** with frozen ViTs in MuJoCo (`PC-3D`) and on real-world Kinect RGB-D (`BOP19 LM-O`). Additional modules (memory, world modeling, attention, reasoning, and control) will be published here as they reach verified, reproducible milestones.
 
+### Quick Links — Latest: 3D & 6-DoF Predictive Coding
+- **Overview & all files:** [docs/predictive-coding.md](docs/predictive-coding.md) · **Jump to results below:** [v1.1 Predictive Coding](#v11-module-3d--6-dof-predictive-coding-frozen-vits)
+- **Code:** [MuJoCo `PC-3D`](experiments/predictive_coding_stage1.py) · [Real-world `BOP19 LM-O` `PC-6D`](experiments/bop_lmo_benchmark.py) · [Colab T4 Notebook](notebooks/predictive_coding_stage1_colab.ipynb)
+- **Results:** [`PC-3D` hero visual](results/pc3d-stage1-selfcal-hero.png) · [`PC-3D` charts](results/pc3d-stage1-selfcal-benchmarks.png) · [`BOP19 LM-O` visual](results/bop-lmo-sota-diagnostic.png)
+
 ---
 
 ## v1 Module: Perception
@@ -183,7 +188,8 @@ generalised/
 ├── LICENSE                 # Apache-2.0
 ├── requirements.txt
 ├── docs/
-│   └── perception-report.md
+│   ├── perception-report.md
+│   └── predictive-coding.md
 ├── perception/             # Classical baselines (P00–P02a)
 │   ├── stereo.py
 │   ├── hierarchy.py
