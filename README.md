@@ -2,12 +2,11 @@
 
 **Generalised** is an independent solo research project where I'm building and testing modular, neuroscience-inspired architectures for **general-purpose robots** — from perception and spatial understanding to memory, world modeling, attention, reasoning, and action. Each module is developed and benchmarked in controlled simulation before being released here.
 
-> **Current release (v1.1 — Perception & Predictive Coding):** Includes the reproducible perception benchmarks (`P00`–`P02-vs-Pi`) plus **3D & 6-DoF Predictive Coding** with frozen ViTs in MuJoCo (`PC-3D`) and on real-world Kinect RGB-D (`BOP19 LM-O`). Additional modules (memory, world modeling, attention, reasoning, and control) will be published here as they reach verified, reproducible milestones.
+> **Current release (v1.2 — Perception, Predictive Coding & WorldState v2):** Includes the reproducible perception benchmarks (`P00`–`P02-vs-Pi`), **3D & 6-DoF Predictive Coding** (`PC-3D` + real-world `BOP19 LM-O`), and **WorldState v2** (Kahneman Object Files + Dual `Ego↔Allo` + Intuitive Physics — **`87.5%`** end-to-end with `Qwen3-4B`, matching Oracle GT). Additional modules (closed-loop action, attention, and non-constant physics) will be published here as they reach verified, reproducible milestones.
 
-### Quick Links — Latest: 3D & 6-DoF Predictive Coding
-- **Overview & all files:** [docs/predictive-coding.md](docs/predictive-coding.md) · **Jump to results below:** [v1.1 Predictive Coding](#v11-module-3d--6-dof-predictive-coding-frozen-vits)
-- **Code:** [MuJoCo `PC-3D`](experiments/predictive_coding_stage1.py) · [Real-world `BOP19 LM-O` `PC-6D`](experiments/bop_lmo_benchmark.py) · [Colab T4 Notebook](notebooks/predictive_coding_stage1_colab.ipynb)
-- **Results:** [`PC-3D` hero visual](results/pc3d-stage1-selfcal-hero.png) · [`PC-3D` charts](results/pc3d-stage1-selfcal-benchmarks.png) · [`BOP19 LM-O` visual](results/bop-lmo-sota-diagnostic.png)
+### Quick Links — Latest: WorldState v2 (Kahneman Object Files)
+- **WorldState v2 report:** [docs/worldstate-v2-report.md](docs/worldstate-v2-report.md) · **Code:** [world_state_v2.py](perception/world_state_v2.py) · [Local benchmark](experiments/test_world_state_v2.py) · [Colab Qwen3-4B Notebook](notebooks/embodied_diagnostic_qwen3_v2.ipynb) · [Results chart](results/embodied-diagnostic-v2-chart.png)
+- **3D & 6-DoF Predictive Coding:** [docs/predictive-coding.md](docs/predictive-coding.md) · [MuJoCo `PC-3D`](experiments/predictive_coding_stage1.py) · [Real-world `BOP19 LM-O` `PC-6D`](experiments/bop_lmo_benchmark.py) · [`BOP19 LM-O` visual](results/bop-lmo-sota-diagnostic.png)
 
 ---
 
@@ -178,6 +177,15 @@ python3 -m experiments.bop_lmo_benchmark --data-dir /path/to/bop_lmo --max-frame
   --save-figure results/bop-lmo-sota-diagnostic.png
 ```
 
+### 5. WorldState v2 (Kahneman Object Files — 8-Axis Independent Diagnostic)
+```sh
+# Local deterministic v1 vs v2 check (DINOv2-S/14, ~36s on Apple M2 MPS -> 96.9% / 31 of 32)
+python3 -m experiments.test_world_state_v2 --train-scenes 48
+```
+For the end-to-end `SigLIP2 So400m` + `Qwen/Qwen3-4B` benchmark (`46.9%` → **`87.5%`**, matching Oracle GT), open [notebooks/embodied_diagnostic_qwen3_v2.ipynb](notebooks/embodied_diagnostic_qwen3_v2.ipynb) in Google Colab (`T4 GPU`).
+
+![WorldState v1 vs v2 vs Oracle](results/embodied-diagnostic-v2-chart.png)
+
 ---
 
 ## Repository Layout
@@ -189,20 +197,28 @@ generalised/
 ├── requirements.txt
 ├── docs/
 │   ├── perception-report.md
-│   └── predictive-coding.md
-├── perception/             # Classical baselines (P00–P02a)
+│   ├── predictive-coding.md
+│   └── worldstate-v2-report.md
+├── perception/             # Classical stereo + Object-File WorldState v2
 │   ├── stereo.py
 │   ├── hierarchy.py
 │   ├── module1_p01b.py
-│   └── stereo_stream.py
-├── experiments/            # MuJoCo 3D frozen ViT, JBU, and Predictive Coding
+│   ├── stereo_stream.py
+│   ├── world_state.py
+│   ├── module3_p03b.py
+│   ├── ego_allo.py
+│   └── world_state_v2.py
+├── experiments/            # MuJoCo 3D frozen ViT, JBU, PC-3D/6D & 8-Axis Diagnostic
 │   ├── ch02_real_backbone.py
 │   ├── ch02_pixel_sharp.py
 │   ├── predictive_coding_stage1.py
-│   └── bop_lmo_benchmark.py
+│   ├── bop_lmo_benchmark.py
+│   ├── embodied_diagnostic.py
+│   └── test_world_state_v2.py
 ├── notebooks/              # Reproducible Colab T4 notebooks
 │   ├── p02_ours_vs_siglip_pi.ipynb
-│   └── predictive_coding_stage1_colab.ipynb
+│   ├── predictive_coding_stage1_colab.ipynb
+│   └── embodied_diagnostic_qwen3_v2.ipynb
 └── results/                # Versioned JSON metrics & diagnostic PNGs
 ```
 

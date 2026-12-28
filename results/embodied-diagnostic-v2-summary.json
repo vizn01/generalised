@@ -1,0 +1,44 @@
+{
+  "benchmark": "8-Axis Architecture-Independent Embodied Diagnostic (32 MuJoCo episodes x 3 conditions = 96 Qwen3-4B queries)",
+  "vision_backbone": "vit_so400m_patch14_siglip_224.v2_webli",
+  "llm_model": "Qwen/Qwen3-4B",
+  "hardware": "Google Colab T4 GPU (96 queries, 848.9s)",
+  "overall": {
+    "baseline_single_last_prior_run": {
+      "accuracy_pct": 28.1,
+      "correct": 9,
+      "total": 32
+    },
+    "world_state_v1": {
+      "accuracy_pct": 46.9,
+      "correct": 15,
+      "total": 32,
+      "abstained": 9,
+      "truncated": 1
+    },
+    "world_state_v2": {
+      "accuracy_pct": 87.5,
+      "correct": 28,
+      "total": 32,
+      "abstained": 2,
+      "truncated": 0
+    },
+    "oracle_gt": {
+      "accuracy_pct": 87.5,
+      "correct": 28,
+      "total": 32,
+      "abstained": 0,
+      "truncated": 1
+    }
+  },
+  "by_axis": {
+    "1_metric_3d_spatial": { "v1_pct": 50.0, "v2_pct": 100.0, "oracle_pct": 100.0, "v2_gain_pp": 50.0 },
+    "2_memory_and_occlusion": { "v1_pct": 75.0, "v2_pct": 100.0, "oracle_pct": 100.0, "v2_gain_pp": 25.0 },
+    "3_multi_instance_counting": { "v1_pct": 25.0, "v2_pct": 100.0, "oracle_pct": 100.0, "v2_gain_pp": 75.0 },
+    "4_dynamic_motion_physics": { "v1_pct": 0.0, "v2_pct": 75.0, "oracle_pct": 50.0, "v2_gain_pp": 75.0 },
+    "5_vertical_stacking": { "v1_pct": 25.0, "v2_pct": 75.0, "oracle_pct": 100.0, "v2_gain_pp": 50.0 },
+    "6_affordance_unknown_obs": { "v1_pct": 25.0, "v2_pct": 100.0, "oracle_pct": 100.0, "v2_gain_pp": 75.0 },
+    "7_path_and_reachability": { "v1_pct": 75.0, "v2_pct": 50.0, "oracle_pct": 50.0, "v2_gain_pp": -25.0 },
+    "8_ood_visual_stress": { "v1_pct": 100.0, "v2_pct": 100.0, "oracle_pct": 100.0, "v2_gain_pp": 0.0 }
+  }
+}

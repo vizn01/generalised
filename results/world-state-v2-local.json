@@ -1,0 +1,152 @@
+{
+  "backbone": "vit_small_patch14_reg4_dinov2.lvd142m",
+  "device": "mps",
+  "cls_sim_floors": {
+    "1": 0.8726,
+    "2": 0.8664,
+    "3": 0.8594,
+    "4": 0.8673
+  },
+  "elapsed_s": 36.22,
+  "overall": {
+    "world_state_v1": {
+      "correct": 16,
+      "total": 32,
+      "accuracy_pct": 50.0
+    },
+    "world_state_v2": {
+      "correct": 31,
+      "total": 32,
+      "accuracy_pct": 96.9
+    },
+    "oracle_gt": {
+      "correct": 32,
+      "total": 32,
+      "accuracy_pct": 100.0
+    }
+  },
+  "by_axis": {
+    "1_metric_3d_spatial": {
+      "v1_pct": 100.0,
+      "v2_pct": 100.0,
+      "oracle_pct": 100.0,
+      "v2_count_match": "4/4",
+      "v2_med_3d_err_cm": 1.7
+    },
+    "2_memory_and_occlusion": {
+      "v1_pct": 100.0,
+      "v2_pct": 100.0,
+      "oracle_pct": 100.0,
+      "v2_count_match": "4/4",
+      "v2_med_3d_err_cm": 1.64
+    },
+    "3_multi_instance_counting": {
+      "v1_pct": 25.0,
+      "v2_pct": 100.0,
+      "oracle_pct": 100.0,
+      "v2_count_match": "4/4",
+      "v2_med_3d_err_cm": 1.65
+    },
+    "4_dynamic_motion_physics": {
+      "v1_pct": 0.0,
+      "v2_pct": 100.0,
+      "oracle_pct": 100.0,
+      "v2_count_match": "4/4",
+      "v2_med_3d_err_cm": 2.13
+    },
+    "5_vertical_stacking": {
+      "v1_pct": 0.0,
+      "v2_pct": 100.0,
+      "oracle_pct": 100.0,
+      "v2_count_match": "4/4",
+      "v2_med_3d_err_cm": 1.62
+    },
+    "6_affordance_unknown_obs": {
+      "v1_pct": 0.0,
+      "v2_pct": 100.0,
+      "oracle_pct": 100.0,
+      "v2_count_match": "3/4",
+      "v2_med_3d_err_cm": 1.74
+    },
+    "7_path_and_reachability": {
+      "v1_pct": 100.0,
+      "v2_pct": 75.0,
+      "oracle_pct": 100.0,
+      "v2_count_match": "4/4",
+      "v2_med_3d_err_cm": 1.77
+    },
+    "8_ood_visual_stress": {
+      "v1_pct": 75.0,
+      "v2_pct": 100.0,
+      "oracle_pct": 100.0,
+      "v2_count_match": "4/4",
+      "v2_med_3d_err_cm": 1.66
+    }
+  },
+  "v2_failures": [
+    {
+      "id": "axis7_3",
+      "axis": "7_path_and_reachability",
+      "expected": "NO",
+      "pred": "UNKNOWN",
+      "class_counts": {
+        "box": 2,
+        "unknown_obstacle": 1
+      },
+      "support": [],
+      "collisions": [],
+      "objects": [
+        {
+          "id": "box_1",
+          "xyz": [
+            -0.025,
+            0.116,
+            0.11
+          ],
+          "sz": [
+            0.219,
+            0.219,
+            0.159
+          ],
+          "grasp_w": 0.219,
+          "spd": 0.0,
+          "blk": [
+            "unknown_obstacle_1"
+          ]
+        },
+        {
+          "id": "unknown_obstacle_1",
+          "xyz": [
+            0.003,
+            0.042,
+            0.12
+          ],
+          "sz": [
+            0.285,
+            0.05,
+            0.15
+          ],
+          "grasp_w": 0.05,
+          "spd": 0.0,
+          "blk": []
+        },
+        {
+          "id": "box_2",
+          "xyz": [
+            -0.252,
+            0.153,
+            0.071
+          ],
+          "sz": [
+            0.11,
+            0.11,
+            0.081
+          ],
+          "grasp_w": 0.11,
+          "spd": 0.0,
+          "blk": []
+        }
+      ]
+    }
+  ]
+}
