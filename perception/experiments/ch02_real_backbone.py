@@ -1,4 +1,4 @@
-"""Chapter 2 Real-Lab Experiment (P02): Frozen DINOv2 Parallel Multi-Layer vs Serial Readout.
+"""Perception Experiment (P02-Real): Frozen DINOv2 Parallel Multi-Layer vs Serial Readout.
 
 Tests our neuroscience-inspired parallel multi-layer readout hypothesis on a REAL
 pretrained vision foundation model (`vit_small_patch14_reg4_dinov2.lvd142m`,
@@ -367,7 +367,7 @@ def _train_and_eval_probes(
     """Train lightweight linear heads (frozen backbone!) with 1 seed and return metrics.
 
     When `train_gate_x` (late-layer B11) is provided, trains a top-down binary
-    foreground/background gate on B11 (Passingham Ch 2 feedback: invariant higher
+    foreground/background gate on B11 (top-down feedback: invariant higher
     area gates lighting-sensitive early features!) and uses parallel B3+B7+B11 for
     fine-grained object identity & spatial boundaries.
     """

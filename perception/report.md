@@ -1,7 +1,6 @@
-# Chapter 2 Technical Report: Perceiving
+# Technical Report: Perception (Parallel ViT, Top-Down Gate & JBU)
 
-**Project:** Generalised Robotics  
-**Neuroscience anchor:** Richard Passingham, *Cognitive Neuroscience: A Very Short Introduction*, Chapter 2 (*Perceiving*)  
+**Project:** Generalised  
 **Core question:** How should a robot extract **both** invariant semantic identity (*what*) and metric 3D spatial geometry (*where*) from calibrated stereo RGB without losing precision under occlusion, repeated appearances, or unseen lighting and viewpoints?
 
 ---
@@ -25,7 +24,7 @@ flowchart LR
     B --> E["Early Block 3<br/>(sharp edges & locality)"]
     B --> M["Mid Block 7<br/>(parts & shape)"]
     B --> L["Late Block 11<br/>(viewpoint/lighting-invariant semantics)"]
-    L -->|"Top-down FG/BG gate<br/>(Passingham Ch. 2 feedback)"| F["Unified Parallel Readout<br/>(B3 + B7 + B11)"]
+    L -->|"Top-down FG/BG gate<br/>(late-to-early feedback)"| F["Unified Parallel Readout<br/>(B3 + B7 + B11)"]
     E --> F
     M --> F
     L --> F
@@ -145,7 +144,7 @@ Raw JSON: [p02-ours-vs-siglip-results.json](results/p02-ours-vs-siglip-results.j
 
 ---
 
-## 7. Chapter 2 Checklist Status
+## 7. Perception Checklist Status
 
 - [x] Parallel feature extraction vs. serial loss (`P01a/b`, `P02-Real`)
 - [x] Border ownership & occlusion separation (`P01a/b`, `P02a`)
