@@ -1,0 +1,36 @@
+{
+  "experiment": "bbb_step1_pw_rsc_bvc",
+  "simulator": "mujoco",
+  "mujoco_version": "4.2.0",
+  "seed": 7,
+  "episodes": 24,
+  "scan_views_per_episode": 12,
+  "novel_query_headings_per_episode": 4,
+  "elapsed_s": 17.93,
+  "results": {
+    "ego_only_baseline": {
+      "allo_360_f1_pct": 23.49,
+      "allo_360_iou_pct": 14.12,
+      "novel_heading_recall_f1_pct": 3.82,
+      "novel_heading_ray_err_cm": 14.89,
+      "free_space_false_occ_pct": 0.51,
+      "rotation_stability_cm": null
+    },
+    "ws2_aabb_baseline": {
+      "allo_360_f1_pct": 66.43,
+      "allo_360_iou_pct": 49.9,
+      "novel_heading_recall_f1_pct": 59.49,
+      "novel_heading_ray_err_cm": 13.59,
+      "free_space_false_occ_pct": 2.33,
+      "rotation_stability_cm": null
+    },
+    "bbb_step1_pw_rsc_bvc": {
+      "allo_360_f1_pct": 68.15,
+      "allo_360_iou_pct": 51.89,
+      "novel_heading_recall_f1_pct": 79.09,
+      "novel_heading_ray_err_cm": 2.05,
+      "free_space_false_occ_pct": 2.82,
+      "rotation_stability_cm": 0.18
+    }
+  }
+}

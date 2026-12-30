@@ -1,0 +1,34 @@
+{
+  "experiment": "bbb_step4_mental_navigation",
+  "simulator": "mujoco",
+  "mujoco_version": "4.2.0",
+  "seed": 7,
+  "episodes": 20,
+  "elapsed_s": 16.03,
+  "avg_imagination_ms": 1.62,
+  "test_a_future_view": {
+    "total_future_poses": 80,
+    "step3b_rotate_only": {
+      "future_wall_f1_pct": 8.18,
+      "future_wall_ray_err_cm": 25.01,
+      "future_obj_pos_err_cm": 35.08,
+      "future_obj_bearing_err_deg": 19.9,
+      "future_obj_within_15cm_pct": 0.94,
+      "future_obj_fov_acc_pct": 91.56
+    },
+    "step4_mental_navigation": {
+      "future_wall_f1_pct": 63.72,
+      "future_wall_ray_err_cm": 2.68,
+      "future_obj_pos_err_cm": 6.35,
+      "future_obj_bearing_err_deg": 4.08,
+      "future_obj_within_15cm_pct": 84.69,
+      "future_obj_fov_acc_pct": 95.62
+    }
+  },
+  "test_b_path_safety": {
+    "total_moves": 120,
+    "overall_accuracy_pct": 100.0,
+    "collision_recall_pct": 100.0,
+    "clear_path_precision_pct": 100.0
+  }
+}

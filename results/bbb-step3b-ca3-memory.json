@@ -1,0 +1,29 @@
+{
+  "experiment": "bbb_step3b_ca3_memory",
+  "simulator": "mujoco",
+  "mujoco_version": "4.2.0",
+  "seed": 7,
+  "memory_banks": 5,
+  "rooms_per_bank": 6,
+  "total_trials": 120,
+  "total_unseen_obj_queries": 360,
+  "elapsed_s": 23.63,
+  "results": {
+    "step3a_no_ca3": {
+      "room_recognition_pct": 16.67,
+      "unseen_walls_f1_pct": 0.0,
+      "unseen_obj_recall_pct": 0.0,
+      "unseen_obj_within_12cm_pct": 0.0,
+      "unseen_obj_med_pos_err_cm": null,
+      "unseen_obj_med_bearing_err_deg": null
+    },
+    "step3b_ca3_attractor": {
+      "room_recognition_pct": 95.0,
+      "unseen_walls_f1_pct": 58.97,
+      "unseen_obj_recall_pct": 99.17,
+      "unseen_obj_within_12cm_pct": 71.11,
+      "unseen_obj_med_pos_err_cm": 7.96,
+      "unseen_obj_med_bearing_err_deg": 6.03
+    }
+  }
+}

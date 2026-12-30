@@ -1,0 +1,37 @@
+{
+  "experiment": "bbb_step3a_bvc_pr",
+  "simulator": "mujoco",
+  "mujoco_version": "4.2.0",
+  "seed": 7,
+  "episodes": 20,
+  "elapsed_s": 32.51,
+  "test_a_identity_recall": {
+    "total_oov_queries": 255,
+    "step2_bvc_only": {
+      "out_of_view_recall_rate_pct": 0.0,
+      "within_12cm_pct": 0.0,
+      "median_pos_err_cm": null,
+      "median_bearing_err_deg": null
+    },
+    "step3a_bvc_pr": {
+      "out_of_view_recall_rate_pct": 100.0,
+      "within_12cm_pct": 83.92,
+      "median_pos_err_cm": 6.46,
+      "median_bearing_err_deg": 4.79
+    }
+  },
+  "test_b_symmetry_breaking": {
+    "step2_bvc_only": {
+      "trials": 80,
+      "relocalize_within_20deg_pct": 18.75,
+      "flip_180_failure_pct": 5.0,
+      "mean_heading_err_deg": 63.68
+    },
+    "step3a_bvc_pr": {
+      "trials": 80,
+      "relocalize_within_20deg_pct": 85.0,
+      "flip_180_failure_pct": 0.0,
+      "mean_heading_err_deg": 9.51
+    }
+  }
+}

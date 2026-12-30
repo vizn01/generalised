@@ -1,0 +1,31 @@
+{
+  "experiment": "bbb_step5_active_vision",
+  "simulator": "mujoco",
+  "mujoco_version": "4.2.0",
+  "seed": 7,
+  "episodes": 24,
+  "elapsed_s": 26.38,
+  "avg_plan_ms": 25.47,
+  "ca3_room_acc_pct": 100.0,
+  "max_start_target_stereo_pts": 0,
+  "results": {
+    "random_peek_baseline": {
+      "wall_collision_rate_pct": 8.33,
+      "target_revealed_pct": 54.17,
+      "success_safe_and_revealed_pct": 50.0,
+      "median_imagined_vs_real_cm": null
+    },
+    "step3b_direct_no_imagine": {
+      "wall_collision_rate_pct": 100.0,
+      "target_revealed_pct": 0.0,
+      "success_safe_and_revealed_pct": 0.0,
+      "median_imagined_vs_real_cm": null
+    },
+    "step5_full_bbb_active_vision": {
+      "wall_collision_rate_pct": 0.0,
+      "target_revealed_pct": 95.83,
+      "success_safe_and_revealed_pct": 95.83,
+      "median_imagined_vs_real_cm": 2.75
+    }
+  }
+}
