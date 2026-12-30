@@ -40,8 +40,8 @@ flowchart LR
 
 **Reproduce:**
 ```sh
-python3 -m experiments.ch02_real_backbone --train-scenes 60 --eval-scenes 30 --seeds 5 \
-  --save-figure results/ch02-backbone-diagnostic.png > results/ch02-backbone-results.json
+python3 -m perception.experiments.ch02_real_backbone --train-scenes 60 --eval-scenes 30 --seeds 5 \
+  --save-figure perception/results/ch02-backbone-diagnostic.png > perception/results/ch02-backbone-results.json
 ```
 
 - **Environment:** MuJoCo `4.2.0` tabletop with 4 textured 3D classes (`box`, `cylinder`, `sphere`, `capsule`), shadows, random yaw rotations, and occlusions.
@@ -73,7 +73,7 @@ python3 -m experiments.ch02_real_backbone --train-scenes 60 --eval-scenes 30 --s
 
 - **Gate vs. parallel multi-layer attribution (`test_ood`):** Adding the B11 binary FG/BG gate alone (`dinov2_last_b11` → `dinov2_last_b11_gated`) accounts for `+8.2 pp` mIoU (`52.5% → 60.7%`) and a modest stereo gain (`8.83 → 8.23 cm`, `+4.0 pp` stereo `≤10 cm`), while leaving monocular depth unchanged (`4.61 cm`) and slightly reducing object classification (`91.9% → 91.3%`). Adding parallel `[B3, B7, B11]` features on top of that gate (`dinov2_last_b11_gated` → `dinov2_parallel_topdown_gated`) delivers an additional **`+7.5 pp` mIoU** (`60.7% → 68.2%`), **`+4.0 pp` object classification** (`91.3% → 95.3%`), **all of the monocular depth reduction** (`4.61 → 3.26 cm`, `-1.35 cm`), and **most of the stereo 3D gain** (`8.23 → 6.71 cm`, `-1.52 cm`; `+12.2 pp` stereo `≤10 cm`, `61.8% → 74.0%`).
 
-Visual comparison: [ch02-backbone-diagnostic.png](../results/ch02-backbone-diagnostic.png) · Raw JSON: [ch02-backbone-results.json](../results/ch02-backbone-results.json)
+Visual comparison: [ch02-backbone-diagnostic.png](results/ch02-backbone-diagnostic.png) · Raw JSON: [ch02-backbone-results.json](results/ch02-backbone-results.json)
 
 ---
 
@@ -81,9 +81,9 @@ Visual comparison: [ch02-backbone-diagnostic.png](../results/ch02-backbone-diagn
 
 | Stage | Script | Key Controlled Finding |
 | --- | --- | --- |
-| `P00` | [perception/stereo.py](../perception/stereo.py) | Visible color-centroid triangulation degrades from `3.83 cm` → `43.14 cm` under occlusion because each view sees a different visible fraction. |
-| `P01a/b` | [perception/hierarchy.py](../perception/hierarchy.py), [perception/module1_p01b.py](../perception/module1_p01b.py) | Parallel raw-RGB specialists + distributed oriented seams reach `100.0%` ID on same-color occlusion vs. `45–55%` for serial cascades; ablating border ownership drops accuracy by `-18.4 pp`. |
-| `P02a` | [perception/stereo_stream.py](../perception/stereo_stream.py) | Edge-aware SGM + LRC cuts dense pixel `bad>2px` from `70.1% → 0.1%` and cuts same-color far 3D error `6×` (`46.17 → 7.64 cm`). |
+| `P00` | [stereo.py](stereo.py) | Visible color-centroid triangulation degrades from `3.83 cm` → `43.14 cm` under occlusion because each view sees a different visible fraction. |
+| `P01a/b` | [hierarchy.py](hierarchy.py), [module1_p01b.py](module1_p01b.py) | Parallel raw-RGB specialists + distributed oriented seams reach `100.0%` ID on same-color occlusion vs. `45–55%` for serial cascades; ablating border ownership drops accuracy by `-18.4 pp`. |
+| `P02a` | [stereo_stream.py](stereo_stream.py) | Edge-aware SGM + LRC cuts dense pixel `bad>2px` from `70.1% → 0.1%` and cuts same-color far 3D error `6×` (`46.17 → 7.64 cm`). |
 
 ---
 
@@ -98,9 +98,9 @@ Visual comparison: [ch02-backbone-diagnostic.png](../results/ch02-backbone-diagn
 
 ## 6. Scaling Benchmark (`P02-vs-Pi`, Colab T4 GPU): `SigLIP So400m` (`π0`/`π0.5` Encoder) vs. `DINOv2-L` + Parallel Gate
 
-To verify whether this parallel multi-layer + top-down gate + JBU architecture generalizes beyond `DINOv2-S/14`—and to benchmark directly against the open vision encoder family used in Physical Intelligence's `π0`/`π0.5` (`SigLIP So400m`; note `π1` weights are closed-source)—I ran [notebooks/p02_ours_vs_siglip_pi.ipynb](../notebooks/p02_ours_vs_siglip_pi.ipynb) on a **Google Colab T4 GPU** across identical MuJoCo 3D splits (`train=60`, `val_id=30`, `test_ood=30`, `5` probe seeds).
+To verify whether this parallel multi-layer + top-down gate + JBU architecture generalizes beyond `DINOv2-S/14`—and to benchmark directly against the open vision encoder family used in Physical Intelligence's `π0`/`π0.5` (`SigLIP So400m`; note `π1` weights are closed-source)—I ran [notebooks/p02_ours_vs_siglip_pi.ipynb](notebooks/p02_ours_vs_siglip_pi.ipynb) on a **Google Colab T4 GPU** across identical MuJoCo 3D splits (`train=60`, `val_id=30`, `test_ood=30`, `5` probe seeds).
 
-Raw JSON: [p02-ours-vs-siglip-results.json](../results/p02-ours-vs-siglip-results.json) · Charts: [p02-ours-vs-siglip-charts.png](../results/p02-ours-vs-siglip-charts.png) · Masks: [p02-ours-vs-siglip-masks.png](../results/p02-ours-vs-siglip-masks.png)
+Raw JSON: [p02-ours-vs-siglip-results.json](results/p02-ours-vs-siglip-results.json) · Charts: [p02-ours-vs-siglip-charts.png](results/p02-ours-vs-siglip-charts.png) · Masks: [p02-ours-vs-siglip-masks.png](results/p02-ours-vs-siglip-masks.png)
 
 ### 6.1 Hardware Footprint (Colab T4 GPU)
 

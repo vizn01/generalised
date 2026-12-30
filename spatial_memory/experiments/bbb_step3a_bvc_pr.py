@@ -35,7 +35,7 @@ import matplotlib.pyplot as plt
 import mujoco
 import numpy as np
 
-from experiments.bbb_step1_pw_rsc_bvc import (
+from spatial_memory.experiments.bbb_step1_pw_rsc_bvc import (
     BASELINE_M,
     CAM_Z,
     FLOOR_Z,
@@ -46,8 +46,8 @@ from experiments.bbb_step1_pw_rsc_bvc import (
     WALL_H,
     _set_head_direction,
 )
-from perception.bbb_ego_allo import BBBEgoAlloStep3a, PolarGridSpec, wrap_pi
-from perception.world_state_v2 import compute_stereo_depth
+from spatial_memory.bbb_ego_allo import BBBEgoAlloStep3a, PolarGridSpec, wrap_pi
+from world_state.world_state_v2 import compute_stereo_depth
 
 OBJECT_NAMES = ("box", "cylinder", "sphere", "capsule")
 
@@ -500,8 +500,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--episodes", type=int, default=20)
-    ap.add_argument("--out", type=str, default="research/bbb-step3a-bvc-pr.json")
-    ap.add_argument("--png", type=str, default="research/bbb-step3a-bvc-pr.png")
+    ap.add_argument("--out", type=str, default="spatial_memory/results/bbb-step3a-bvc-pr.json")
+    ap.add_argument("--png", type=str, default="spatial_memory/results/bbb-step3a-bvc-pr.png")
     args = ap.parse_args()
 
     report, sample_vis = run_benchmark(seed=args.seed, episodes=args.episodes)

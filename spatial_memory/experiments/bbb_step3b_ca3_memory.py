@@ -33,20 +33,20 @@ import matplotlib.pyplot as plt
 import mujoco
 import numpy as np
 
-from experiments.bbb_step1_pw_rsc_bvc import (
+from spatial_memory.experiments.bbb_step1_pw_rsc_bvc import (
     IMG_H,
     IMG_W,
     _gt_allo_boundary_map_and_rays,
     _score_binary_map,
     _set_head_direction,
 )
-from experiments.bbb_step3a_bvc_pr import (
+from spatial_memory.experiments.bbb_step3a_bvc_pr import (
     OBJECT_NAMES,
     _build_multi_object_arena_xml,
     _sample_test_a_arena,
     _stereo_rgb_to_walls_and_objects,
 )
-from perception.bbb_ego_allo import BBBEgoAlloStep3b, PolarGridSpec, wrap_pi
+from spatial_memory.bbb_ego_allo import BBBEgoAlloStep3b, PolarGridSpec, wrap_pi
 
 
 def _save_diagnostic_figure(out_png: Path, sample_vis: dict, report: dict) -> None:
@@ -345,8 +345,8 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--banks", type=int, default=5)
     ap.add_argument("--rooms", type=int, default=6)
-    ap.add_argument("--out", type=str, default="research/bbb-step3b-ca3-memory.json")
-    ap.add_argument("--png", type=str, default="research/bbb-step3b-ca3-memory.png")
+    ap.add_argument("--out", type=str, default="spatial_memory/results/bbb-step3b-ca3-memory.json")
+    ap.add_argument("--png", type=str, default="spatial_memory/results/bbb-step3b-ca3-memory.png")
     args = ap.parse_args()
 
     report, sample_vis = run_benchmark(seed=args.seed, n_banks=args.banks, rooms_per_bank=args.rooms)

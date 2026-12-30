@@ -13,14 +13,15 @@ When something blocks part of an object (like a mug's handle), a normal single-p
 
 | What | File |
 | --- | --- |
-| **MuJoCo Stage-1 code** (`PC-3D` vs `FF256`) | [experiments/predictive_coding_stage1.py](../experiments/predictive_coding_stage1.py) |
-| **Colab T4 notebook** (one-click GPU run) | [notebooks/predictive_coding_stage1_colab.ipynb](../notebooks/predictive_coding_stage1_colab.ipynb) |
-| **Real-world BOP19 LM-O code** (`PC-6D`, 711 Kinect objects) | [experiments/bop_lmo_benchmark.py](../experiments/bop_lmo_benchmark.py) |
-| **Stage-1 hero visual** (`0`-pixel hidden grasp points) | [results/pc3d-stage1-selfcal-hero.png](../results/pc3d-stage1-selfcal-hero.png) |
-| **Stage-1 benchmark charts** (`DINOv3-L` & `SigLIP2`) | [results/pc3d-stage1-selfcal-benchmarks.png](../results/pc3d-stage1-selfcal-benchmarks.png) |
-| **Stage-1 raw JSON** | [results/pc3d-stage1-selfcal-results.json](../results/pc3d-stage1-selfcal-results.json) |
-| **BOP19 LM-O diagnostic visual** | [results/bop-lmo-sota-diagnostic.png](../results/bop-lmo-sota-diagnostic.png) |
-| **BOP19 LM-O raw JSON** | [results/bop-lmo-sota-results.json](../results/bop-lmo-sota-results.json) |
+| **Full technical report** | [report.md](report.md) |
+| **MuJoCo Stage-1 code** (`PC-3D` vs `FF256`) | [predictive_coding_stage1.py](predictive_coding_stage1.py) |
+| **Colab T4 notebook** (one-click GPU run) | [notebooks/predictive_coding_stage1_colab.ipynb](notebooks/predictive_coding_stage1_colab.ipynb) |
+| **Real-world BOP19 LM-O code** (`PC-6D`, 711 Kinect objects) | [bop_lmo_benchmark.py](bop_lmo_benchmark.py) |
+| **Stage-1 hero visual** (`0`-pixel hidden grasp points) | [results/pc3d-stage1-selfcal-hero.png](results/pc3d-stage1-selfcal-hero.png) |
+| **Stage-1 benchmark charts** (`DINOv3-L` & `SigLIP2`) | [results/pc3d-stage1-selfcal-benchmarks.png](results/pc3d-stage1-selfcal-benchmarks.png) |
+| **Stage-1 raw JSON** | [results/pc3d-stage1-selfcal-results.json](results/pc3d-stage1-selfcal-results.json) |
+| **BOP19 LM-O diagnostic visual** | [results/bop-lmo-sota-diagnostic.png](results/bop-lmo-sota-diagnostic.png) |
+| **BOP19 LM-O raw JSON** | [results/bop-lmo-sota-results.json](results/bop-lmo-sota-results.json) |
 
 ---
 
@@ -28,8 +29,8 @@ When something blocks part of an object (like a mug's handle), a normal single-p
 
 ### 1. MuJoCo Stage-1 (`PC-3D`: 8 views/obj vs `FF256`: 64 views/obj = 8× more data)
 
-![PC-3D Hero Visual](../results/pc3d-stage1-selfcal-hero.png)
-![PC-3D Benchmarks](../results/pc3d-stage1-selfcal-benchmarks.png)
+![PC-3D Hero Visual](results/pc3d-stage1-selfcal-hero.png)
+![PC-3D Benchmarks](results/pc3d-stage1-selfcal-benchmarks.png)
 
 | Backbone (`ood_pitch_light_occ`) | Cls acc | Center XY err | Yaw err | Hidden 3D err | Within 3 cm |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -40,7 +41,7 @@ When something blocks part of an object (like a mug's handle), a normal single-p
 
 ### 2. Real-world `BOP19 LM-O` (`711` occluded Kinect RGB-D instances, zero pose training)
 
-![BOP19 LM-O Diagnostic](../results/bop-lmo-sota-diagnostic.png)
+![BOP19 LM-O Diagnostic](results/bop-lmo-sota-diagnostic.png)
 
 | Variant | `ADD(-S) 0.1d` | `AR (MSSD+MSPD)` | Med Rot | Med Trans | Speed |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -55,10 +56,10 @@ When something blocks part of an object (like a mug's handle), a normal single-p
 ## Reproduce
 
 ```sh
-# MuJoCo Stage-1 (or open notebooks/predictive_coding_stage1_colab.ipynb on Colab T4)
-python3 -m experiments.predictive_coding_stage1 --backbone vit_so400m_patch14_siglip_224.v2_webli
+# MuJoCo Stage-1 (or open predictive_coding/notebooks/predictive_coding_stage1_colab.ipynb on Colab T4)
+python3 -m predictive_coding.predictive_coding_stage1 --backbone vit_so400m_patch14_siglip_224.v2_webli
 
 # Real-world BOP19 LM-O (download bop-benchmark/lmo from Hugging Face first)
-python3 -m experiments.bop_lmo_benchmark --data-dir /path/to/bop_lmo --max-frames 100 \
-  --save-figure results/bop-lmo-sota-diagnostic.png
+python3 -m predictive_coding.bop_lmo_benchmark --data-dir /path/to/bop_lmo --max-frames 100 \
+  --save-figure predictive_coding/results/bop-lmo-sota-diagnostic.png
 ```

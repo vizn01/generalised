@@ -7,7 +7,7 @@
 
 ## 1. Diagnosis: What Failed in `WorldState v1` (`46.9%` vs. `87.5%` Oracle)
 
-On an **8-axis architecture-independent MuJoCo 3D diagnostic** ([experiments/embodied_diagnostic.py](../experiments/embodied_diagnostic.py), `32` physics-grounded tasks across 8 axes, zero test-time GT), `WorldState v1` (closed-set class-keyed `EgoAlloSceneGraph`) improved over a single-frame baseline (`28.1% → 46.9%`) on metric 3D, memory, and OOD visual stress, but collapsed on four structural blind spots:
+On an **8-axis architecture-independent MuJoCo 3D diagnostic** ([embodied_diagnostic.py](embodied_diagnostic.py), `32` physics-grounded tasks across 8 axes, zero test-time GT), `WorldState v1` (closed-set class-keyed `EgoAlloSceneGraph`) improved over a single-frame baseline (`28.1% → 46.9%`) on metric 3D, memory, and OOD visual stress, but collapsed on four structural blind spots:
 
 1. **Multi-instance counting (`25%`):** Keying slots by semantic class merged two identical boxes into one phantom centroid.
 2. **Physical affordances & unknown obstacles (`25%`):** A closed-set 4-class head erased or misclassified unseen walls/slabs and reported no metric 3D bounding-box width.
@@ -18,7 +18,7 @@ On an **8-axis architecture-independent MuJoCo 3D diagnostic** ([experiments/emb
 
 ## 2. Architecture: `WorldState v2` (Kahneman Object Files + Geometry-First 3D)
 
-Implemented in [perception/world_state_v2.py](../perception/world_state_v2.py), grounding the **Byrne, Becker & Burgess (2007)** `Ego ↔ RSC ↔ Allo` spatial backbone with **Kahneman, Treisman & Gibbs (1992)** Object-File principles:
+Implemented in [world_state_v2.py](world_state_v2.py), grounding the **Byrne, Becker & Burgess (2007)** `Ego ↔ RSC ↔ Allo` spatial backbone with **Kahneman, Treisman & Gibbs (1992)** Object-File principles:
 
 1. **Spatial Indexing First, Semantic Naming Second:** Calibrated stereo RGB with strict **Left-Right Consistency (LRC)** discovers every physical 3D cluster standing above the tabletop (`z > 2 cm`) first—whether known or unseen—and splits touching stacked objects along JBU semantic boundaries.
 2. **Open-Set Attribute Binding & Metric 3D Bounds:** Each 3D cluster is compared against self-calibrated per-class prototype similarity floors; unrecognized solid bodies remain real obstacles (`unknown_obstacle`) with metric `size_xyz_m`, `z_bounds_m`, and `min_grasp_width_m`.
@@ -31,7 +31,7 @@ Implemented in [perception/world_state_v2.py](../perception/world_state_v2.py), 
 
 ### 3.1 End-to-End with `SigLIP2 So400m` + `Qwen/Qwen3-4B` (Colab T4, 32 Independent Tasks)
 
-![WorldState v1 vs v2 vs Oracle Chart](../results/embodied-diagnostic-v2-chart.png)
+![WorldState v1 vs v2 vs Oracle Chart](results/embodied-diagnostic-v2-chart.png)
 
 | Axis | Baseline Single-Frame | `WorldState v1` | **`WorldState v2` (Kahneman)** | `Oracle GT` | `v2` Gain vs `v1` |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -49,12 +49,12 @@ Implemented in [perception/world_state_v2.py](../perception/world_state_v2.py), 
 
 ### 3.2 Local Deterministic World-State Verification (`DINOv2-S/14`, Apple M2 MPS, `36.2s`)
 
-Running [experiments/test_world_state_v2.py](../experiments/test_world_state_v2.py) with a deterministic symbolic verifier (isolating perception from LLM variance):
+Running [test_world_state_v2.py](test_world_state_v2.py) with a deterministic symbolic verifier (isolating perception from LLM variance):
 - **`WorldState v1`:** `50.0%` (`16/32`)
 - **`WorldState v2`:** **`96.9%` (`31/32`, `+46.9 pp`)**, median 3D error **`1.62–2.13 cm`** across all 8 axes, **`31/32`** exact instance counts.
 - **The 1 remaining miss (`axis7_3`):** Exact MuJoCo segmentation confirms the 19 cm tall grey wall hides **100% (`0` pixels)** of the sphere behind it across all frames. `WorldState v2` localized the unknown wall at `28.5 cm` width (GT `28.0 cm`) and honestly abstained `UNKNOWN` for the unseen sphere (`31/31 = 100.0%` on every physically observable scene).
 
-Raw JSONs: [world-state-v2-local.json](../results/world-state-v2-local.json) · [embodied-diagnostic-v2-summary.json](../results/embodied-diagnostic-v2-summary.json).
+Raw JSONs: [world-state-v2-local.json](results/world-state-v2-local.json) · [embodied-diagnostic-v2-summary.json](results/embodied-diagnostic-v2-summary.json).
 
 ---
 

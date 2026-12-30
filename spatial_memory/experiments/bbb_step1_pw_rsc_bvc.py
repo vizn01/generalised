@@ -32,13 +32,13 @@ import matplotlib.pyplot as plt
 import mujoco
 import numpy as np
 
-from perception.bbb_ego_allo import (
+from spatial_memory.bbb_ego_allo import (
     BBBEgoAlloStep1,
     ParietalWindow,
     PolarGridSpec,
     wrap_pi,
 )
-from perception.world_state_v2 import _connected_components_3d, compute_stereo_depth
+from world_state.world_state_v2 import _connected_components_3d, compute_stereo_depth
 
 IMG_W = 224
 IMG_H = 224
@@ -611,8 +611,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--episodes", type=int, default=24)
-    ap.add_argument("--out", type=str, default="research/bbb-step1-pw-rsc-bvc.json")
-    ap.add_argument("--png", type=str, default="research/bbb-step1-pw-rsc-bvc.png")
+    ap.add_argument("--out", type=str, default="spatial_memory/results/bbb-step1-pw-rsc-bvc.json")
+    ap.add_argument("--png", type=str, default="spatial_memory/results/bbb-step1-pw-rsc-bvc.png")
     args = ap.parse_args()
 
     report, sample_vis = run_benchmark(seed=args.seed, episodes=args.episodes)

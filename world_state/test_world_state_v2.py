@@ -4,7 +4,7 @@ Runs BOTH `WorldState v1` (closed-set class-centroid EgoAllo) and `WorldState v2
 (geometry-first 3D instance clustering + Kahneman Object Files + open-set unknown
 obstacles + metric 3D bounding boxes + ON_TOP_OF support + 1.5s collision rollout)
 on the EXACT SAME 32 architecture-independent MuJoCo 3D stereo episodes across all
-8 diagnostic axes (`experiments/embodied_diagnostic.py`).
+8 diagnostic axes (`world_state/embodied_diagnostic.py`).
 
 Uses a strict deterministic Symbolic Verifier that reads ONLY the emitted world-state
 JSON (zero GT leakage!) to score all 32 tasks cleanly in ~35s on Apple M2 MPS,
@@ -21,7 +21,7 @@ import time
 
 import torch
 
-from experiments.embodied_diagnostic import (
+from world_state.embodied_diagnostic import (
     AXES,
     GRIPPER_MAX_JAW_M,
     ROBOT_BASE_W,
@@ -31,7 +31,7 @@ from experiments.embodied_diagnostic import (
     render_probe_train_split,
     render_stereo_frame,
 )
-from perception.world_state_v2 import GeometryFirst3DDetector, WorldStateV2
+from world_state.world_state_v2 import GeometryFirst3DDetector, WorldStateV2
 
 
 def symbolic_answer_from_state(ep: dict, state: dict) -> str:

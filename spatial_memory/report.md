@@ -2,10 +2,10 @@
 
 I implemented and incrementally benchmarked the **Byrne, Becker & Burgess (2007)** egocentric-to-allocentric spatial memory and imagery circuit in MuJoCo stereo RGB arenas — adding one neural mechanism per step and verifying each addition against the previous stage.
 
-Every benchmark in this release runs with **zero ground-truth depth**, **zero ground-truth object positions**, and **zero ground-truth wall boxes** at test time. The fast visual front-end uses calibrated Left-Right Consistency (LRC) stereo RGB (`perception/world_state_v2.py`) and mutually exclusive semantic prototypes so 20–30 randomized MuJoCo arenas finish in ~20–30 seconds on an Apple M2 CPU.
+Every benchmark in this release runs with **zero ground-truth depth**, **zero ground-truth object positions**, and **zero ground-truth wall boxes** at test time. The fast visual front-end uses calibrated Left-Right Consistency (LRC) stereo RGB (`world_state/world_state_v2.py`) and mutually exclusive semantic prototypes so 20–30 randomized MuJoCo arenas finish in ~20–30 seconds on an Apple M2 CPU.
 
-- **Core module:** [`perception/bbb_ego_allo.py`](../perception/bbb_ego_allo.py)
-- **Step benchmarks:** [`bbb_step1_pw_rsc_bvc.py`](../experiments/bbb_step1_pw_rsc_bvc.py), [`bbb_step2_hd_ring_attractor.py`](../experiments/bbb_step2_hd_ring_attractor.py), [`bbb_step3a_bvc_pr.py`](../experiments/bbb_step3a_bvc_pr.py), [`bbb_step3b_ca3_memory.py`](../experiments/bbb_step3b_ca3_memory.py), [`bbb_step4_mental_navigation.py`](../experiments/bbb_step4_mental_navigation.py), [`bbb_step5_active_vision.py`](../experiments/bbb_step5_active_vision.py)
+- **Core module:** [`bbb_ego_allo.py`](bbb_ego_allo.py)
+- **Step benchmarks:** [`bbb_step1_pw_rsc_bvc.py`](experiments/bbb_step1_pw_rsc_bvc.py), [`bbb_step2_hd_ring_attractor.py`](experiments/bbb_step2_hd_ring_attractor.py), [`bbb_step3a_bvc_pr.py`](experiments/bbb_step3a_bvc_pr.py), [`bbb_step3b_ca3_memory.py`](experiments/bbb_step3b_ca3_memory.py), [`bbb_step4_mental_navigation.py`](experiments/bbb_step4_mental_navigation.py), [`bbb_step5_active_vision.py`](experiments/bbb_step5_active_vision.py)
 
 ---
 
@@ -26,9 +26,9 @@ flowchart LR
 ## Step-by-Step Results
 
 ### Step 1 — `PW ↔ RSC(HD) ↔ BVCs`
-24 randomized 360° MuJoCo arenas (288 stereo pairs, 96 held-out novel-heading recall queries) with angled walls, L-corners, and pillars ([JSON](../results/bbb-step1-pw-rsc-bvc.json)).
+24 randomized 360° MuJoCo arenas (288 stereo pairs, 96 held-out novel-heading recall queries) with angled walls, L-corners, and pillars ([JSON](results/bbb-step1-pw-rsc-bvc.json)).
 
-![Step 1 PW-RSC-BVC](../results/bbb-step1-pw-rsc-bvc.png)
+![Step 1 PW-RSC-BVC](results/bbb-step1-pw-rsc-bvc.png)
 
 | System | 360° Allo F1 | 360° Allo IoU | Novel-Heading Recall F1 | Novel-Heading Ray Err | Free-Space False Occ | Rotation Stability |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -41,9 +41,9 @@ flowchart LR
 ---
 
 ### Step 2 — Head Direction (`HD`) Ring Attractor + Visual Anchoring
-20 randomized MuJoCo arenas over 3 full rotations (`1080°`, 36 steps) under biased, noisy gyroscope velocity (`bias = ±3.8°/step`, `noise = 3.5°/step`; no oracle compass after `t = 0`) ([JSON](../results/bbb-step2-hd-ring-attractor.json)).
+20 randomized MuJoCo arenas over 3 full rotations (`1080°`, 36 steps) under biased, noisy gyroscope velocity (`bias = ±3.8°/step`, `noise = 3.5°/step`; no oracle compass after `t = 0`) ([JSON](results/bbb-step2-hd-ring-attractor.json)).
 
-![Step 2 HD Ring Attractor](../results/bbb-step2-hd-ring-attractor.png)
+![Step 2 HD Ring Attractor](results/bbb-step2-hd-ring-attractor.png)
 
 | System | Final HD Err | Mean HD Err | 360° Allo F1 | Top-Down Recall F1 | Novel-Heading Ray Err |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -58,9 +58,9 @@ flowchart LR
 ---
 
 ### Step 3a — Perirhinal Object Identity (`PR`) ↔ `BVCs`
-Dual MuJoCo benchmark with `5°` angular resolution (`72` bins) and geometry-only front-surface-to-center radius offset ([JSON](../results/bbb-step3a-bvc-pr.json)).
+Dual MuJoCo benchmark with `5°` angular resolution (`72` bins) and geometry-only front-surface-to-center radius offset ([JSON](results/bbb-step3a-bvc-pr.json)).
 
-![Step 3a BVCs-PR](../results/bbb-step3a-bvc-pr.png)
+![Step 3a BVCs-PR](results/bbb-step3a-bvc-pr.png)
 
 - **Test A — Out-of-View Identity-Cued Spatial Recall (255 queries behind/beside robot):**
   - `step2_bvc_only`: `0.0%` recall
@@ -72,9 +72,9 @@ Dual MuJoCo benchmark with `5°` angular resolution (`72` bins) and geometry-onl
 ---
 
 ### Step 3b — Hippocampal `CA3` Place-Cell Recurrent Attractor ("Remembering the Past")
-5 memory banks × 6 distinct MuJoCo rooms (`30` rooms, `120` partial-cue trials, `360` unseen-object queries). Working memory (`BVCs`, `PR`) is wiped completely and the system receives **one `56°` stereo glance** (~15% of walls, 1 object visible) ([JSON](../results/bbb-step3b-ca3-memory.json)).
+5 memory banks × 6 distinct MuJoCo rooms (`30` rooms, `120` partial-cue trials, `360` unseen-object queries). Working memory (`BVCs`, `PR`) is wiped completely and the system receives **one `56°` stereo glance** (~15% of walls, 1 object visible) ([JSON](results/bbb-step3b-ca3-memory.json)).
 
-![Step 3b CA3 Memory](../results/bbb-step3b-ca3-memory.png)
+![Step 3b CA3 Memory](results/bbb-step3b-ca3-memory.png)
 
 | Metric | Step 3a (No `CA3`) | **Step 3b (`CA3` Attractor)** |
 | --- | ---: | ---: |
@@ -87,9 +87,9 @@ Dual MuJoCo benchmark with `5°` angular resolution (`72` bins) and geometry-onl
 ---
 
 ### Step 4 — Translational Velocity Gating + Mental Navigation ("Imagining the Future")
-80 unvisited future poses `30–40 cm` away + 120 planned collision/clearance moves. Non-destructive shadow rollout runs in **`1.62 ms/pose`** on CPU ([JSON](../results/bbb-step4-mental-navigation.json)).
+80 unvisited future poses `30–40 cm` away + 120 planned collision/clearance moves. Non-destructive shadow rollout runs in **`1.62 ms/pose`** on CPU ([JSON](results/bbb-step4-mental-navigation.json)).
 
-![Step 4 Mental Navigation](../results/bbb-step4-mental-navigation.png)
+![Step 4 Mental Navigation](results/bbb-step4-mental-navigation.png)
 
 | Metric | Step 3b (Rotate Only) | **Step 4 (Mental Navigation)** |
 | --- | ---: | ---: |
@@ -104,9 +104,9 @@ Dual MuJoCo benchmark with `5°` angular resolution (`72` bins) and geometry-onl
 ---
 
 ### Step 5 — Closed-Loop Active Vision ("Remember → Imagine → Move → See")
-24 occluded MuJoCo arenas where the target sits strictly behind a `0.31 m` tall barrier wall (`max_start_target_stereo_pts = 0` in every episode). From one occluded glance, the agent remembers the room via `CA3` (with occlusion-aware memory preservation behind the wall), mentally evaluates `16` flanking peek poses (`25.47 ms/arena`), moves to the safest unoccluded pose, and verifies visibility in real MuJoCo stereo ([JSON](../results/bbb-step5-active-vision.json)).
+24 occluded MuJoCo arenas where the target sits strictly behind a `0.31 m` tall barrier wall (`max_start_target_stereo_pts = 0` in every episode). From one occluded glance, the agent remembers the room via `CA3` (with occlusion-aware memory preservation behind the wall), mentally evaluates `16` flanking peek poses (`25.47 ms/arena`), moves to the safest unoccluded pose, and verifies visibility in real MuJoCo stereo ([JSON](results/bbb-step5-active-vision.json)).
 
-![Step 5 Active Vision](../results/bbb-step5-active-vision.png)
+![Step 5 Active Vision](results/bbb-step5-active-vision.png)
 
 | System | Wall Collision Rate | Target Revealed (Real Stereo) | Safe + Revealed Success | Imagined vs. Real Obj Err |
 | --- | ---: | ---: | ---: | ---: |

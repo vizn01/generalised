@@ -32,8 +32,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from perception import module3_p03b as M3B
-from perception import world_state as W
+from world_state import module3_p03b as M3B
+from world_state import world_state as W
 
 FOV_H_DEG = 56.0
 HALF_FOV_RAD = math.radians(FOV_H_DEG / 2.0)

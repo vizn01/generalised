@@ -31,7 +31,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from experiments import ch02_real_backbone as B
+from perception.experiments import ch02_real_backbone as B
 
 
 def joint_bilateral_upsample_probs(

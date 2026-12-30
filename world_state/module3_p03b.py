@@ -33,7 +33,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from perception import world_state as W
+from world_state import world_state as W
 
 DT = W.DT
 LONG_FRAMES = 120  # 6.0 seconds at 20 Hz

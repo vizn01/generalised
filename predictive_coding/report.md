@@ -7,7 +7,7 @@
 
 ## 1. Experimental Setup (Stage-1, Zero-Shortcut Protocol)
 
-To avoid common toy-benchmark shortcuts, all evaluations in [experiments/predictive_coding_stage1.py](../experiments/predictive_coding_stage1.py) enforce five strict controls across 4 asymmetric 3D composite objects in MuJoCo (`mug_handle`, `l_bracket`, `t_tool`, `step_arch`), each with a functional grasp point (handle, peg, tail, or back socket):
+To avoid common toy-benchmark shortcuts, all evaluations in [predictive_coding_stage1.py](predictive_coding_stage1.py) enforce five strict controls across 4 asymmetric 3D composite objects in MuJoCo (`mug_handle`, `l_bracket`, `t_tool`, `step_arch`), each with a functional grasp point (handle, peg, tail, or back socket):
 
 1. **Zero test-time ground-truth center:** Objects sit at random `(x, y, yaw)` tabletop positions. Every model starts from the exact same noisy initial 3D centroid estimated strictly from calibrated stereo RGB (`StereoObjectLocalizer`, using leave-one-view-out self-calibrated objectness).
 2. **Zero training ground-truth depth or masks:** The 3D semantic point-feature memory is reconstructed strictly from **8 canonical stereo RGB turntable views per object** (`32` views total) using classical stereo disparity and empty-table subtraction.
@@ -32,9 +32,9 @@ Three frozen vision foundation models were tested across three unseen splits (`u
 - **`DINOv3-L/16`** (`303.08M`, `14×14` grid, `40` scenes/split, Colab T4 CUDA, auto `τ* = 0.1803`)
 - **`SigLIP2 So400m`** (`427.68M`, `16×16` grid, `40` scenes/split, Colab T4 CUDA, auto `τ* = 0.3879`)
 
-![Hero 0-Pixel Hidden Grasp Points](../results/pc3d-stage1-selfcal-hero.png)
+![Hero 0-Pixel Hidden Grasp Points](results/pc3d-stage1-selfcal-hero.png)
 
-![Multi-Backbone Benchmarks](../results/pc3d-stage1-selfcal-benchmarks.png)
+![Multi-Backbone Benchmarks](results/pc3d-stage1-selfcal-benchmarks.png)
 
 ### 2.1 `unseen_rot_pos` (Random Unseen `(x, y, yaw)`, Clean Studio View)
 
@@ -83,15 +83,15 @@ Before self-calibration, hardcoding $\tau = 0.28$ hurt both larger backbones for
 | | `heavy_occlusion` Hidden ≤ 3 cm | 22.5% | **`27.5%`** (**+5.0 pp**) |
 | | `ood_pitch_light_occ` `0`-px Hidden ≤ 3 cm | 8.3% | **`16.7%`** (**2×**) |
 
-Raw JSON archives: [pc3d-stage1-m2.json](../results/pc3d-stage1-m2.json) · [pc3d-stage1-colab-results.json](../results/pc3d-stage1-colab-results.json) (fixed `τ=0.28`) · [pc3d-stage1-selfcal-results.json](../results/pc3d-stage1-selfcal-results.json) (self-calibrated `τ*`).
+Raw JSON archives: [pc3d-stage1-m2.json](results/pc3d-stage1-m2.json) · [pc3d-stage1-colab-results.json](results/pc3d-stage1-colab-results.json) (fixed `τ=0.28`) · [pc3d-stage1-selfcal-results.json](results/pc3d-stage1-selfcal-results.json) (self-calibrated `τ*`).
 
 ---
 
 ## 4. Real-World Validation: Official BOP19 LM-O (6-DoF, Real Kinect RGB-D)
 
-To verify whether this zero-training 3D Predictive Coding formulation transfers beyond synthetic MuJoCo primitives to **real, noisy, heavily occluded Microsoft Kinect RGB-D photos**, I upgraded the solver from 3-DoF tabletop yaw to **full 6-DoF $SE(3)$ pose estimation $(R, t)$** in [experiments/bop_lmo_benchmark.py](../experiments/bop_lmo_benchmark.py) and evaluated **711 real occluded household object instances** (100 frames uniformly sampled across the official 200-frame BOP19 LINEMOD-Occlusion test set, all 8 objects, frozen `21.6M` `DINOv2-S/14`, Apple M2 MPS, **zero pose-estimation training**).
+To verify whether this zero-training 3D Predictive Coding formulation transfers beyond synthetic MuJoCo primitives to **real, noisy, heavily occluded Microsoft Kinect RGB-D photos**, I upgraded the solver from 3-DoF tabletop yaw to **full 6-DoF $SE(3)$ pose estimation $(R, t)$** in [bop_lmo_benchmark.py](bop_lmo_benchmark.py) and evaluated **711 real occluded household object instances** (100 frames uniformly sampled across the official 200-frame BOP19 LINEMOD-Occlusion test set, all 8 objects, frozen `21.6M` `DINOv2-S/14`, Apple M2 MPS, **zero pose-estimation training**).
 
-![Real-World BOP19 LM-O Contours & Benchmark](../results/bop-lmo-sota-diagnostic.png)
+![Real-World BOP19 LM-O Contours & Benchmark](results/bop-lmo-sota-diagnostic.png)
 
 ### 4.1 Controlled Real-World Results (`711` Occluded Instances, Zero Training)
 
@@ -117,7 +117,7 @@ To verify whether this zero-training 3D Predictive Coding formulation transfers 
 3. **No depth occlusion reward-hacking:** Making "occluded" cheaper than "empty sky" let the optimizer push objects backward by `5 cm` to hide them; enforcing surface match (`0.0`) strictly cheaper than occlusion (`0.020 m`) brought median 3D translation down to **`0.89 cm`**.
 4. **Closed-form front-surface alignment:** Estimating `t0` once from visible pixels biased the center forward by `3–4 cm` under occlusion. Computing $t_{\text{aligned}}(R) = c_{\text{obs}} - c_{\text{front}}(R)$ per candidate rotation plus bidirectional observed-to-model 3D surface error jumped BOP AR from **`17.4% → 53.1%`** and `ADD(-S) 0.1d` from **`13.4% → 53.9%`**.
 
-Raw JSON archive: [bop-lmo-sota-results.json](../results/bop-lmo-sota-results.json).
+Raw JSON archive: [bop-lmo-sota-results.json](results/bop-lmo-sota-results.json).
 
 ---
 

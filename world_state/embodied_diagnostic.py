@@ -49,7 +49,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from perception.ego_allo import CameraPose, EgoAlloSceneGraph
+from world_state.ego_allo import CameraPose, EgoAlloSceneGraph
 
 IMG_SIZE = 224
 PATCH = 14

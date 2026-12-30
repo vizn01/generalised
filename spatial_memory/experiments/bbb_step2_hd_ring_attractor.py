@@ -31,7 +31,7 @@ import matplotlib.pyplot as plt
 import mujoco
 import numpy as np
 
-from experiments.bbb_step1_pw_rsc_bvc import (
+from spatial_memory.experiments.bbb_step1_pw_rsc_bvc import (
     IMG_H,
     IMG_W,
     _build_arena_xml,
@@ -42,7 +42,7 @@ from experiments.bbb_step1_pw_rsc_bvc import (
     _set_head_direction,
     _stereo_rgb_to_ego_boundary_points,
 )
-from perception.bbb_ego_allo import (
+from spatial_memory.bbb_ego_allo import (
     BBBEgoAlloStep1,
     BBBEgoAlloStep2,
     PolarGridSpec,
@@ -352,8 +352,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--episodes", type=int, default=20)
-    ap.add_argument("--out", type=str, default="research/bbb-step2-hd-ring-attractor.json")
-    ap.add_argument("--png", type=str, default="research/bbb-step2-hd-ring-attractor.png")
+    ap.add_argument("--out", type=str, default="spatial_memory/results/bbb-step2-hd-ring-attractor.json")
+    ap.add_argument("--png", type=str, default="spatial_memory/results/bbb-step2-hd-ring-attractor.png")
     args = ap.parse_args()
 
     report, traces, sample_vis = run_benchmark(seed=args.seed, episodes=args.episodes)
